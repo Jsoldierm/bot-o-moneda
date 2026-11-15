@@ -209,6 +209,15 @@ a:focus-visible, button[data-variant][data-focus-visible], [data-testid="stExpan
 [data-testid="stTab"][data-focus-visible] {{ outline: 2px solid var(--gold); outline-offset: -2px;
   box-shadow: none !important; border-radius: 4px; }}
 
+/* Entrada del título al abrir la app: el texto está SIEMPRE a opacidad completa; solo sube 8 px.
+   Si la animación no llega a ejecutarse, el texto se lee igual (como mucho, 8 px más abajo). */
+@keyframes subir {{ from {{ transform: translateY(8px); }} to {{ transform: translateY(0); }} }}
+@media (prefers-reduced-motion: no-preference) {{
+  .titulo {{ animation: subir 320ms var(--ease-out) backwards; }}
+  .subtitulo {{ animation: subir 320ms var(--ease-out) 45ms backwards; }}
+  .veredicto {{ animation: subir 320ms var(--ease-out) 100ms backwards; }}
+}}
+
 /* Movimiento reducido: fuera los movimientos, se quedan los cambios de color */
 @media (prefers-reduced-motion: reduce) {{
   button[data-variant][data-pressed], [data-testid="stTab"][data-pressed], .fallo .pie a:active {{ transform: none; }}
