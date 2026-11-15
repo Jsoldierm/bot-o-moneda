@@ -1,0 +1,12 @@
+# Entorno virtual de Python (se crea en cada ordenador, no se sube)
+.venv/
+__pycache__/
+*.pyc
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Skills de Claude Code instaladas (no son parte del proyecto)
+.agents/
+.claude/
+skills-lock.json
