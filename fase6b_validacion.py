@@ -217,11 +217,19 @@ if __name__ == "__main__":
     }
 
     final = []
-    for nombre, fab in originales.items():
+    guardar_26 = {t: orig_26[t][["close", "rent_manana", "objetivo", "volatilidad_20"]].copy() for t in EMPRESAS}
+    for (nombre, fab), clave in zip(originales.items(), ["logistica", "random_forest"]):
         fila = {"estrategia": nombre}
         evaluar(nombre, entrenar_y_predecir(BASE, fab, MODOS[0], orig_train, orig_23), orig_23, fila, "2023-25")
-        evaluar(nombre, entrenar_y_predecir(BASE, fab, MODOS[0], orig_train, orig_26), orig_26, fila, "2026")
+        p_26 = entrenar_y_predecir(BASE, fab, MODOS[0], orig_train, orig_26)
+        evaluar(nombre, p_26, orig_26, fila, "2026")
         final.append(fila)
+        # Para la app: guardamos predicción y probabilidad de 2026 (mismo modelo, mismos datos)
+        for t in EMPRESAS:
+            m = fab().fit(orig_train[t][BASE], orig_train[t]["objetivo"])
+            assert (m.predict(orig_26[t][BASE]) == p_26[t].values).all()
+            guardar_26[t][f"pred_{clave}"] = p_26[t]
+            guardar_26[t][f"prob_{clave}"] = m.predict_proba(orig_26[t][BASE])[:, 1]
 
     cols_m, fab_m = CONJUNTOS[mejor["variables"]], AJUSTES[mejor["modelo"]]
     fila = {"estrategia": "IA mejorada con validación"}
@@ -249,6 +257,26 @@ if __name__ == "__main__":
         evaluar(nombre, f23, orig_23, fila, "2023-25")
         evaluar(nombre, f26, orig_26, fila, "2026")
         final.append(fila)
+        clave = "comprar_y_no_tocar" if nombre.startswith("Siempre") else "igual_que_hoy"
+        for t in EMPRESAS:
+            guardar_26[t][f"pred_{clave}"] = f26[t]
+
+    # ---------- Archivos para la app (solo guardan lo ya calculado; no cambian ningún número)
+    for t in EMPRESAS:
+        guardar_26[t]["pred_mejorada"] = p26[t].reindex(guardar_26[t].index)
+        guardar_26[t].insert(0, "ticker", t)
+    pd.concat(guardar_26.values()).to_csv(RESULTADOS / "fase6b_predicciones_2026.csv")
+    mej_23 = pd.concat([pd.DataFrame({"ticker": t, "pred_mejorada": p23[t]}) for t in EMPRESAS])
+    mej_23.to_csv(RESULTADOS / "fase6b_mejorada_2023_25.csv")
+    pd.Series({
+        "combinaciones": len(filas), "mejor_validacion": float(mejor["acierto_validacion"]),
+        "mejor_moneda": 100 * float(np.mean(mejores)), "siempre_sube_validacion": float(siempre_val),
+        "margen_validacion": float(margen_val), "elegido_variables": mejor["variables"],
+        "elegido_modelo": mejor["modelo"], "elegido_modo": mejor["modo"],
+        "ultimo_dia_2026": str(ultimo),
+        "margen_2023_25": 100 * 1.96 * np.sqrt(0.25 / sum(len(d) for d in orig_23.values())),
+        "margen_2026": 100 * 1.96 * np.sqrt(0.25 / sum(len(d) for d in orig_26.values())),
+    }).to_json(RESULTADOS / "fase6b_resumen.json", force_ascii=False, indent=1)
 
     res = pd.DataFrame(final).set_index("estrategia")
     res.to_csv(RESULTADOS / "fase6b_final.csv")

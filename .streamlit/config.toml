@@ -1,0 +1,14 @@
+[theme]
+base = "dark"
+primaryColor = "#E3B341"
+backgroundColor = "#0A0E13"
+secondaryBackgroundColor = "#141B24"
+textColor = "#E8EDF2"
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+borderColor = "#243040"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

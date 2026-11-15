@@ -1,0 +1,13 @@
+{
+ "combinaciones":50,
+ "mejor_validacion":51.8359375,
+ "mejor_moneda":52.231875,
+ "siempre_sube_validacion":49.8828125,
+ "margen_validacion":1.9368950669,
+ "elegido_variables":"Base (6 de la Fase 2)",
+ "elegido_modelo":"Random forest medio (prof. 4)",
+ "elegido_modo":"Un modelo por empresa",
+ "ultimo_dia_2026":"2026-11-13",
+ "margen_2023_25":1.5845660836,
+ "margen_2026":2.9414711034
+}

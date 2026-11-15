@@ -10,3 +10,7 @@ __pycache__/
 .agents/
 .claude/
 skills-lock.json
+
+# Archivos de prueba de la skill de diseño
+.impeccable/review/
+.impeccable/mocks/
