@@ -1,0 +1,51 @@
+variables,modelo,modo,acierto_validacion,pct_dice_sube
+Base (6 de la Fase 2),Random forest medio (prof. 4),Un modelo por empresa,51.83593749999999,41.484375
+Base + volumen,Random forest medio (prof. 4),Un modelo por empresa,51.09375000000001,39.3359375
+Base + volumen,Random forest grande (prof. 6),Un modelo por empresa,50.85937499999999,39.7265625
+Base + mercado (IBEX),Random forest pequeño (prof. 3),Un modelo por empresa,50.70312500000001,37.8515625
+Base + tendencia larga,Random forest medio (prof. 4),Un modelo por empresa,50.70312500000001,38.8671875
+Base + volumen,Logística normal (C=1),Un modelo por empresa,50.66406249999999,33.90625
+Todas (12),Random forest medio (prof. 4),Un modelo por empresa,50.625,37.2265625
+Base (6 de la Fase 2),Random forest pequeño (prof. 3),Un modelo por empresa,50.5859375,39.765625
+Todas (12),"Logística muy prudente (C=0,01)",Un modelo con las 5 juntas,50.5859375,22.1875
+Base + volumen,"Logística muy prudente (C=0,01)",Un modelo por empresa,50.5859375,31.328125
+Todas (12),Random forest pequeño (prof. 3),Un modelo con las 5 juntas,50.546875,21.3671875
+Todas (12),Random forest pequeño (prof. 3),Un modelo por empresa,50.50781250000001,36.796875
+Todas (12),Logística normal (C=1),Un modelo con las 5 juntas,50.46874999999999,25.039062499999996
+Base + mercado (IBEX),Random forest medio (prof. 4),Un modelo por empresa,50.46874999999999,38.0859375
+Todas (12),Random forest medio (prof. 4),Un modelo con las 5 juntas,50.4296875,27.734375
+Base (6 de la Fase 2),Random forest grande (prof. 6),Un modelo por empresa,50.4296875,41.328125
+Base (6 de la Fase 2),Random forest pequeño (prof. 3),Un modelo con las 5 juntas,50.3515625,26.015624999999996
+Todas (12),Random forest grande (prof. 6),Un modelo con las 5 juntas,50.31250000000001,35.5078125
+Base (6 de la Fase 2),Logística normal (C=1),Un modelo con las 5 juntas,50.27343749999999,21.953125
+Base + tendencia larga,Random forest grande (prof. 6),Un modelo por empresa,50.27343749999999,40.078125
+Todas (12),Random forest grande (prof. 6),Un modelo por empresa,50.27343749999999,38.359375
+Base + tendencia larga,Logística normal (C=1),Un modelo con las 5 juntas,50.234375,25.5078125
+Base + volumen,"Logística muy prudente (C=0,01)",Un modelo con las 5 juntas,50.234375,20.8203125
+Base + tendencia larga,Random forest pequeño (prof. 3),Un modelo con las 5 juntas,50.1953125,20.78125
+Base + volumen,Random forest pequeño (prof. 3),Un modelo por empresa,50.15625,38.8671875
+Base + tendencia larga,"Logística muy prudente (C=0,01)",Un modelo con las 5 juntas,50.15625,21.0546875
+Base (6 de la Fase 2),Logística normal (C=1),Un modelo por empresa,50.11718750000001,33.984375
+Base + mercado (IBEX),Logística normal (C=1),Un modelo con las 5 juntas,50.11718750000001,23.28125
+Base + volumen,Logística normal (C=1),Un modelo con las 5 juntas,50.0390625,22.265625
+Base + mercado (IBEX),Random forest grande (prof. 6),Un modelo con las 5 juntas,50.0,39.4921875
+Todas (12),"Logística muy prudente (C=0,01)",Un modelo por empresa,50.0,31.3671875
+Base + tendencia larga,Random forest grande (prof. 6),Un modelo con las 5 juntas,49.9609375,32.109375
+Base + volumen,Random forest grande (prof. 6),Un modelo con las 5 juntas,49.9609375,34.609375
+Todas (12),Logística normal (C=1),Un modelo por empresa,49.921875,36.8359375
+Base + volumen,Random forest pequeño (prof. 3),Un modelo con las 5 juntas,49.8828125,25.937500000000004
+Base + mercado (IBEX),Random forest grande (prof. 6),Un modelo por empresa,49.8828125,39.140625
+Base + mercado (IBEX),Random forest medio (prof. 4),Un modelo con las 5 juntas,49.765625,32.8515625
+Base + volumen,Random forest medio (prof. 4),Un modelo con las 5 juntas,49.765625,28.164062499999996
+Base (6 de la Fase 2),Random forest grande (prof. 6),Un modelo con las 5 juntas,49.765625,34.7265625
+Base + tendencia larga,Random forest pequeño (prof. 3),Un modelo por empresa,49.765625,40.0390625
+Base (6 de la Fase 2),"Logística muy prudente (C=0,01)",Un modelo por empresa,49.7265625,29.609375
+Base + tendencia larga,Random forest medio (prof. 4),Un modelo con las 5 juntas,49.7265625,25.937500000000004
+Base + mercado (IBEX),"Logística muy prudente (C=0,01)",Un modelo con las 5 juntas,49.7265625,19.609375
+Base + mercado (IBEX),Random forest pequeño (prof. 3),Un modelo con las 5 juntas,49.6875,27.2265625
+Base (6 de la Fase 2),"Logística muy prudente (C=0,01)",Un modelo con las 5 juntas,49.6484375,19.375
+Base (6 de la Fase 2),Random forest medio (prof. 4),Un modelo con las 5 juntas,49.4921875,30.78125
+Base + mercado (IBEX),"Logística muy prudente (C=0,01)",Un modelo por empresa,49.3359375,29.296875
+Base + tendencia larga,"Logística muy prudente (C=0,01)",Un modelo por empresa,49.3359375,30.9375
+Base + mercado (IBEX),Logística normal (C=1),Un modelo por empresa,48.9453125,36.171875
+Base + tendencia larga,Logística normal (C=1),Un modelo por empresa,48.7890625,36.875
