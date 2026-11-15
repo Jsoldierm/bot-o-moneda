@@ -88,6 +88,9 @@ Many young people in Spain start investing after watching videos about "AI bots 
 
 **One miss, explained.** On **5 Feb 2025** the AI said Santander would go **down**, and it went **up 8.3%**. That day Santander announced record profits for the third year in a row (€12.5bn in 2024, +14%) and said it expects to return €10bn to shareholders through share buybacks ([Fortune](https://fortune.com/europe/2025/02/05/santander-profits-rise-ana-botin-spain)). The AI only sees past prices, so it cannot see earnings news coming. **Four of the five worst misses are earnings days**; the fifth is the Credit Suisse banking panic.
 
+### Tested with a real user
+I showed the app to my brother, who knows nothing about the stock market. The most surprising part was that a simple AI does not beat "buy and hold". The first question was: *could an AI that read all the news predict the market?* That is exactly our next step: four of the five worst misses were news days. This was one informal test, not a formal user study.
+
 ### What we'd do next
 - Test the models in a real crisis (2008, 2020), because 2023–2025 had no big crash.
 - Add information the AI cannot see today: earnings calendars and news, and check whether it *really* helps out of sample.
@@ -202,6 +205,9 @@ Muchos jóvenes en España empiezan a invertir después de ver vídeos de "bots 
 **Conclusión honesta: la IA no gana a "comprar y no tocar"**, ni en acierto ni en dinero, ni en 2023–2025 ni en 2026. Su acierto no se distingue del de una moneda. Las comisiones se comen mucho: sin ellas, la regresión logística habría acabado con 6.271 € en vez de 5.012 €.
 
 **Un fallo, explicado.** El **5 de febrero de 2025** la IA dijo que Santander **bajaría**, y **subió un 8,3 %**. Ese día Santander anunció beneficios récord por tercer año seguido (12.500 M€ en 2024, +14 %) y dijo que espera devolver 10.000 M€ a sus accionistas con recompras de acciones ([Fortune](https://fortune.com/europe/2025/02/05/santander-profits-rise-ana-botin-spain)). La IA solo ve precios pasados, así que no puede ver venir una noticia de resultados. **Cuatro de los cinco peores fallos son días de presentación de resultados**; el quinto, el pánico bancario de Credit Suisse.
+
+### Probado con un usuario real
+Le enseñé la app a mi hermano, que no sabe nada de bolsa. Lo que más le sorprendió fue que una IA sencilla no gane a "comprar y no tocar". Su primera pregunta fue: *¿podría predecir el mercado una IA que leyera todas las noticias?* Es justo nuestro siguiente paso: cuatro de los cinco peores fallos fueron días de noticias. Fue una prueba informal con una sola persona, no un estudio con usuarios.
 
 ### Próximos pasos
 - Probar los modelos en una crisis de verdad (2008, 2020), porque en 2023–2025 no hubo ningún crash grande.
