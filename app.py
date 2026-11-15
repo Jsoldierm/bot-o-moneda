@@ -167,9 +167,53 @@ html, body, .stApp, .stApp p, .stApp li, .stApp label, .stApp button, .stApp inp
 header[data-testid="stHeader"] {{ display: none; }}
 [data-testid="stHeaderActionElements"] {{ display: none; }}
 [data-testid="stMainBlockContainer"] {{ max-width: 1120px; padding: 4.6rem 1.25rem 4rem; }}
-a {{ color: var(--bot); text-underline-offset: 3px; }}
-a:hover {{ color: var(--text); }}
-a:focus-visible {{ outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }}
+/* ---------- Microinteracciones (skill emil-design-eng) ----------
+   Solo controles: los datos (barras, cifras, gráficas) no se animan nunca. */
+:root {{ --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }}
+
+/* Enlaces: cambio de color suave; el hover solo con ratón (en el móvil se quedaría pegado) */
+a {{ color: var(--bot); text-underline-offset: 3px;
+     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+     transition: color 150ms ease, text-decoration-color 150ms ease; }}
+@media (hover: hover) and (pointer: fine) {{
+  a:hover {{ color: var(--text); text-decoration-color: currentColor; }}
+}}
+
+/* Botones de empresa, periodo, modelo e idioma: se hunden un poco al pulsar */
+button[data-variant="pills"], button[data-variant="segmented_control"] {{
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }}
+button[data-variant="pills"][data-pressed] {{ transform: scale(0.97); }}
+button[data-variant="segmented_control"][data-pressed] {{ transform: scale(0.98); }}
+
+/* Pestañas: color suave al pasar, hundimiento al pulsar, indicador que se desliza */
+[data-testid="stTab"] {{ transition: color 150ms ease, transform 160ms var(--ease-out); padding: .45rem .6rem;
+  border-radius: 6px; }}
+[data-testid="stTab"][data-pressed] {{ transform: scale(0.97); }}
+[role="tablist"] [data-testid="stTab"] .react-aria-SelectionIndicator {{
+  transition: translate 200ms var(--ease-in-out), background-color 200ms ease; }}
+/* Con el teclado (flechas), el indicador salta sin animación */
+[role="tablist"]:has([data-focus-visible]) [data-testid="stTab"] .react-aria-SelectionIndicator {{ transition: none; }}
+
+/* Desplegables de Aprende: el hover nativo solo con ratón */
+[data-testid="stExpander"] summary {{ transition: background-color 150ms ease; }}
+@media (hover: none) {{ [data-testid="stExpander"] summary:hover:not(:active) {{ background-color: transparent; }} }}
+
+/* Enlace a la fuente de cada fallo: se hunde al pulsar */
+.fallo .pie a {{ display: inline-flex; align-items: center; transition: transform 160ms var(--ease-out), color 150ms ease,
+  text-decoration-color 150ms ease; }}
+.fallo .pie a:active {{ transform: scale(0.97); }}
+
+/* Foco con teclado: el mismo contorno dorado en todo, y sin transición (aparece al instante) */
+a:focus-visible, button[data-variant][data-focus-visible], [data-testid="stExpander"] summary:focus-visible {{
+  outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: none !important; border-radius: 4px; }}
+[data-testid="stTab"][data-focus-visible] {{ outline: 2px solid var(--gold); outline-offset: -2px;
+  box-shadow: none !important; border-radius: 4px; }}
+
+/* Movimiento reducido: fuera los movimientos, se quedan los cambios de color */
+@media (prefers-reduced-motion: reduce) {{
+  button[data-variant][data-pressed], [data-testid="stTab"][data-pressed], .fallo .pie a:active {{ transform: none; }}
+  [role="tablist"] [data-testid="stTab"] .react-aria-SelectionIndicator {{ transition: none; }}
+}}
 
 /* Aviso siempre visible */
 .aviso {{ position: fixed; inset: 0 0 auto 0; z-index: 999990; background: var(--gold); color: #17130A;
