@@ -351,7 +351,9 @@ def ejes_fecha(fig, inicio, fin, dias_bolsa=None, **kw):
     inicio, fin = pd.Timestamp(inicio), pd.Timestamp(fin)
     dias = (fin - inicio).days
     if dias > 500:   # periodos largos: solo los años, para que quepa en el móvil
-        marcas = [m for m in pd.date_range(f"{inicio.year}-01-01", fin, freq="YS") if m >= inicio]
+        # Si el periodo empieza en los primeros días de enero (2-ene), su año también lleva marca
+        marcas = [max(m, inicio) for m in pd.date_range(f"{inicio.year}-01-01", fin, freq="YS")
+                  if m >= inicio - pd.Timedelta(days=10)]
         texto = [str(m.year) for m in marcas]
     else:
         paso = 1 if dias <= 120 else 2 if dias <= 250 else 3

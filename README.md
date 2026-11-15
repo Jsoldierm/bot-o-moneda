@@ -5,7 +5,21 @@
 
 [English](#english) · [Español](#español)
 
-![1.000 € in 2023–2025 following each strategy](resultados/fase4_dinero.png)
+## Screenshots
+
+The app runs locally (see [How to run it](#how-to-run-it)). These screenshots show what it looks like, in English.
+
+**Home: the answer in three "bot vs. coin" duels**
+![Home: €5,000 following the AI ends at €5,012; buy and hold ends at €10,835](docs/screenshots/1-home.png)
+
+**Simulator: €1,000 per strategy, with trades and the cost of fees** (Santander, 2023–2025)
+![Simulator: buy and hold ends at €3,950 while the AI strategies stay near €1,000](docs/screenshots/2-simulator.png)
+
+**The 5 misses: the AI's worst mistakes and the news behind them, each with its source**
+![The 5 misses: cards with the date, what the AI said, what actually happened and the news](docs/screenshots/3-misses.png)
+
+**Inside the AI: price candles, and one stripe per day (green = right, red = wrong)**
+![Inside the AI: Santander candles and the right/wrong barcode; 47.3% right over 2023–2025](docs/screenshots/4-inside-the-ai.png)
 
 ---
 
@@ -67,6 +81,8 @@ Many young people in Spain start investing after watching videos about "AI bots 
 | AI improved with validation | 50.3% | €5,532 |
 | **Buy and hold** | **53.5%** | **€6,534** |
 | Tomorrow like today | 49.1% | €4,522 |
+
+![€1,000 in each company in 2023–2025 following each strategy](resultados/fase4_dinero.png)
 
 **Honest conclusion: the AI does not beat "buy and hold"**, in accuracy or in money, in 2023–2025 or in 2026. Its accuracy is indistinguishable from a coin. Fees eat a lot: without them, the logistic regression would have ended with €6,271 instead of €5,012.
 
