@@ -32,7 +32,7 @@ Proyecto educativo de un estudiante que debe defender cada parte ante jueces. La
 
 - Secciones: Inicio, Simulador, La IA por dentro, Los 5 fallos, Épocas y segunda oportunidad, Aprende.
 - Aviso siempre visible arriba: "Proyecto educativo. No es un consejo financiero."
-- Idioma: español de España.
+- Idioma: español de España e inglés (botón ES / EN; enlace con `?lang=en`), porque los jueces son internacionales.
 - Tema oscuro, estilo app de bolsa (requisito del autor). Debe funcionar bien en móvil.
 
 ## Brand Commitments

@@ -10,7 +10,7 @@ borderColor = "#243040"
 [server]
 # headless = true: Streamlit no pregunta el email al arrancar (el lanzador abre el navegador)
 headless = true
-port = 8501
+# Sin puerto fijo: en local usa el 8501 por defecto y Streamlit Cloud pone el suyo
 
 [client]
 toolbarMode = "minimal"
