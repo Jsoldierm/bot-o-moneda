@@ -22,8 +22,10 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 echo.
-echo Abriendo la app en tu navegador...
+echo Abriendo la app en tu navegador: http://localhost:8501
 echo Para cerrarla, cierra esta ventana negra.
 echo.
+rem Abre el navegador a los 5 segundos, cuando la app ya esta lista
+start "" /min cmd /c "ping -n 6 127.0.0.1 > nul & start http://localhost:8501"
 ".venv\Scripts\python.exe" -m streamlit run app.py
 pause
