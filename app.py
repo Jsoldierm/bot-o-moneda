@@ -182,13 +182,13 @@ a {{ color: var(--bot); text-underline-offset: 3px;
 /* Botones de empresa, periodo, modelo e idioma: se hunden un poco al pulsar */
 button[data-variant="pills"], button[data-variant="segmented_control"] {{
   transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }}
-button[data-variant="pills"][data-pressed] {{ transform: scale(0.97); }}
-button[data-variant="segmented_control"][data-pressed] {{ transform: scale(0.98); }}
+button[data-variant="pills"][data-pressed] {{ transform: scale(0.95); }}
+button[data-variant="segmented_control"][data-pressed] {{ transform: scale(0.95); }}
 
 /* Pestañas: color suave al pasar, hundimiento al pulsar, indicador que se desliza */
 [data-testid="stTab"] {{ transition: color 150ms ease, transform 160ms var(--ease-out); padding: .45rem .6rem;
   border-radius: 6px; }}
-[data-testid="stTab"][data-pressed] {{ transform: scale(0.97); }}
+[data-testid="stTab"][data-pressed] {{ transform: scale(0.95); }}
 [role="tablist"] [data-testid="stTab"] .react-aria-SelectionIndicator {{
   transition: translate 200ms var(--ease-in-out), background-color 200ms ease; }}
 /* Con el teclado (flechas), el indicador salta sin animación */
@@ -201,7 +201,7 @@ button[data-variant="segmented_control"][data-pressed] {{ transform: scale(0.98)
 /* Enlace a la fuente de cada fallo: se hunde al pulsar */
 .fallo .pie a {{ display: inline-flex; align-items: center; transition: transform 160ms var(--ease-out), color 150ms ease,
   text-decoration-color 150ms ease; }}
-.fallo .pie a:active {{ transform: scale(0.97); }}
+.fallo .pie a:active {{ transform: scale(0.95); }}
 
 /* Foco con teclado: el mismo contorno dorado en todo, y sin transición (aparece al instante) */
 a:focus-visible, button[data-variant][data-focus-visible], [data-testid="stExpander"] summary:focus-visible {{
