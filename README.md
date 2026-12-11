@@ -95,6 +95,7 @@ I showed the app to my brother, who knows nothing about the stock market. The mo
 
 - It is in the **Aprende** (Learn) tab, below the questions.
 - You can split €1,000 among **about 1,000 companies: the IBEX 35, ~480 big European companies from 15 countries and the S&P 500**. With an empty search you can scroll through all of them. Prices not in euros (US, UK, Switzerland, Sweden, Denmark, Norway, Poland) are converted to euros with each day's exchange rate.
+- You can also invest in **bitcoin, gold, silver, copper and the US dollar**, all in euros (only you; the AI only invests in companies, because it learned from stocks). There is no free daily price for diamonds, so they are not included.
 - The AI can pick **any company** (a single model trained on the 5 project companies, with the same 6 features and only data from before the period) or **only your 5 companies** (exactly the Phase 4 results).
 - Only companies with a price from the first day of the period are included.
 - To update the prices: `python fase7_mercados.py`
@@ -221,6 +222,7 @@ Le enseñé la app a mi hermano, que no sabe nada de bolsa. Lo que más le sorpr
 
 - Está en la pestaña **Aprende**, debajo de las preguntas.
 - Puedes repartir 1.000 € entre **unas 1.000 empresas: el IBEX 35, unas 480 grandes empresas europeas de 15 países y el S&P 500**. Sin escribir nada en el buscador, puedes bajar con scroll por todas. Las que no cotizan en euros (EE. UU., Reino Unido, Suiza, Suecia, Dinamarca, Noruega y Polonia) se pasan a euros con el cambio de cada día.
+- También puedes invertir en **bitcoin, oro, plata, cobre y el dólar**, todo en euros (solo tú: la IA solo invierte en empresas, porque aprendió con acciones). No hay un precio diario gratuito del diamante, así que no está.
 - La IA puede elegir **cualquier empresa** (un solo modelo entrenado con las 5 empresas del proyecto, con las mismas 6 variables y solo con datos anteriores al periodo) o **solo tus 5 empresas** (los resultados exactos de la Fase 4).
 - Solo entran las empresas que tienen precio desde el primer día del periodo.
 - Para actualizar los precios: `python fase7_mercados.py`

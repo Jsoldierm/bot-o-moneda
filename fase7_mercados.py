@@ -11,6 +11,8 @@ no solo en las 5 del proyecto.
   Noruega y Polonia) se pasan a euros con el cambio de cada día. Se guardan ya en euros.
 - S&P 500: la lista se descarga al ejecutar (tabla pública del repositorio datasets/s-and-p-500-companies).
 - Cambio EUR/USD (EURUSD=X): para pasar a euros las acciones de EE. UU.
+- Otros activos: bitcoin (ya en euros), oro, plata y cobre (futuros en dólares, pasados a euros) y el dólar
+  (lo que vale 1 $ en euros cada día). No hay precio diario público del diamante, así que no se incluye.
 
 Uso (una sola vez, con internet; tarda unos minutos):  python fase7_mercados.py
 """
@@ -131,6 +133,10 @@ _EUROPA = {
 }
 EUROPA = {t: n for lista in _EUROPA.values() for t, n in (x.split(":", 1) for x in lista.split(";"))}
 
+# Otros activos para el juego: ticker de Yahoo -> (nombre, grupo, ¿cotiza en dólares?)
+OTROS = {"BTC-EUR": ("Bitcoin", "Cripto", False), "GC=F": ("Oro (gold)", "Materias primas", True),
+         "SI=F": ("Plata (silver)", "Materias primas", True), "HG=F": ("Cobre (copper)", "Materias primas", True)}
+
 # Divisa de cada bolsa (por la terminación del ticker). Las de Londres cotizan en peniques (1/100 de libra).
 DIVISAS = {".L": ("EURGBP=X", 100), ".SW": ("EURCHF=X", 1), ".ST": ("EURSEK=X", 1), ".CO": ("EURDKK=X", 1),
            ".OL": ("EURNOK=X", 1), ".WA": ("EURPLN=X", 1)}
@@ -183,12 +189,22 @@ def main():
     usa = cierres(list(sp500))
     print("Cambio EUR/USD…")
     fx = cambio("EURUSD=X")
+    print("Bitcoin, oro, plata, cobre y dólar…")
+    otros = cierres(list(OTROS))
+    fx_o = fx.reindex(fx.index.union(otros.index)).ffill().reindex(otros.index)
+    for t, (_, _, en_dolares) in OTROS.items():
+        if en_dolares and t in otros.columns:
+            otros[t] = otros[t] / fx_o                          # dólares -> euros con el cambio de ese día
+    otros = otros.join((1 / fx).rename("USDEUR=X"), how="outer").round(4)   # 1 dólar en euros
 
     ibex.to_csv(DESTINO / "cierres_ibex35.csv")
     usa.to_csv(DESTINO / "cierres_sp500.csv")
     europa.to_csv(DESTINO / "cierres_europa.csv")
     fx.to_csv(DESTINO / "eurusd.csv")
-    nombres = ([(t, n, "IBEX 35") for t, n in IBEX35.items() if t in ibex.columns]
+    otros.to_csv(DESTINO / "cierres_otros.csv")
+    nombres = ([(t, n, g) for t, (n, g, _) in OTROS.items() if t in otros.columns]
+               + [("USDEUR=X", "Dólar (USD)", "Divisas")]
+               + [(t, n, "IBEX 35") for t, n in IBEX35.items() if t in ibex.columns]
                + [(t, n, "Europa") for t, n in EUROPA.items() if t in europa.columns]
                + [(t, n, "S&P 500") for t, n in sp500.items() if t in usa.columns])
     pd.DataFrame(nombres, columns=["ticker", "nombre", "mercado"]).to_csv(DESTINO / "nombres.csv", index=False)

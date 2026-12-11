@@ -1,4 +1,9 @@
 ticker,nombre,mercado
+BTC-EUR,Bitcoin,Cripto
+GC=F,Oro (gold),Materias primas
+SI=F,Plata (silver),Materias primas
+HG=F,Cobre (copper),Materias primas
+USDEUR=X,Dólar (USD),Divisas
 ACS.MC,ACS,IBEX 35
 ACX.MC,Acerinox,IBEX 35
 AENA.MC,Aena,IBEX 35

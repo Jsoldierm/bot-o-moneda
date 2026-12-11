@@ -920,7 +920,7 @@ with t_aprende:
         "ayuda_panel": L("Pausa mientras eliges. Cierra el panel para seguir.", "Paused while you choose. Close the panel to continue."),
         "lento": L("Lento", "Slow"), "normal": "Normal", "rapido": L("Rápido", "Fast"),
         "empezar": L("▶ Empezar", "▶ Start"), "seguir": L("▶ Seguir", "▶ Resume"), "pausa": L("❚❚ Pausa", "❚❚ Pause"),
-        "otra": L("↺ Jugar otra vez", "↺ Play again"), "dia": L("Día", "Day"), "pausado": L("en pausa", "paused"),
+        "otra": L("↺ Jugar otra vez", "↺ Play again"), "reiniciar": L("Reiniciar", "Reset"), "dia": L("Día", "Day"), "pausado": L("en pausa", "paused"),
         "antes": L("Aún no ha empezado", "Not started yet"), "final": L("Fin: se vende todo", "End: everything is sold"),
         "t_lista": L("Resultado por empresa", "Result per company"), "ganadoras": L("con ganancia", "making money"),
         "abierta": L("Abierta", "Open"), "empresa": L("Empresa", "Company"), "compra": L("Compra", "Buy"),

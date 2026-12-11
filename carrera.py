@@ -86,7 +86,8 @@ def otras_empresas(fechas: pd.DatetimeIndex) -> list[dict]:
     if (carpeta / "nombres.csv").exists():
         nombres = pd.read_csv(carpeta / "nombres.csv").set_index("ticker")
         fx = _cierre(carpeta / "eurusd.csv") if (carpeta / "eurusd.csv").exists() else None
-        for archivo, en_dolares in (("cierres_ibex35.csv", False), ("cierres_europa.csv", False), ("cierres_sp500.csv", True)):
+        for archivo, en_dolares in (("cierres_ibex35.csv", False), ("cierres_europa.csv", False), ("cierres_sp500.csv", True),
+                                     ("cierres_otros.csv", False)):   # bitcoin, oro, plata, cobre y dólar (ya en euros)
             if not (carpeta / archivo).exists() or (en_dolares and fx is None):
                 continue
             tabla = pd.read_csv(carpeta / archivo, index_col=0, parse_dates=True)
@@ -110,7 +111,9 @@ def otras_empresas(fechas: pd.DatetimeIndex) -> list[dict]:
     return sorted(salida, key=lambda e: (e["t"] != "^IBEX", ORDEN_MERCADOS.get(e["m"], 9), e["n"].lower()))
 
 
-ORDEN_MERCADOS = {"IBEX 35": 0, "Europa": 1, "S&P 500": 2}   # orden de la lista del juego
+ORDEN_MERCADOS = {"Cripto": -3, "Materias primas": -2, "Divisas": -1,   # orden de la lista del juego
+                  "IBEX 35": 0, "Europa": 1, "S&P 500": 2}
+NO_EMPRESAS = {"Cripto", "Materias primas", "Divisas"}   # solo para ti: la IA aprendió con acciones
 
 
 HUECOS = 5          # la IA de mercado tiene como mucho 5 empresas a la vez
@@ -204,7 +207,7 @@ def datos(pred: pd.DataFrame, col_ia: str, mercado: bool = False) -> dict:
         "bh": {t: recorrido(p["pred_comprar_y_no_tocar"], p["rent_manana"]) for t, p in por.items()},
         "capital": CAPITAL, "comision": COMISION,
         "extra": [{"t": e["t"], "n": e["n"], "m": e["m"]} for e in otras],
-        "iam": ia_mercado(pred, otras, col_ia.replace("pred_", "")) if mercado else None,
+        "iam": ia_mercado(pred, [e for e in otras if e["m"] not in NO_EMPRESAS], col_ia.replace("pred_", "")) if mercado else None,
         "rx": {e["t"]: e["rx"] for e in otras},                       # resto: centésimas de %, para ocupar menos
     }
 
@@ -694,6 +697,7 @@ tr.abierta td{color:var(--muted);font-style:italic}
     <div class="mandos">
       <div class="vel" role="group" id="vel"></div>
       <button id="play" type="button"></button>
+      <button id="reset" type="button" class="sec"></button>
     </div>
   </div>
   <div class="progreso" aria-hidden="true"><div id="barra"></div></div>
@@ -971,6 +975,8 @@ function pintar(ahora) {
   $("ayuda").innerHTML = terminado ? "" : panelAbierto ? T.ayuda_panel
     : TODAS.some(e => J.ord[e.t]) ? T.ayuda_orden : nTu ? T.ayuda_dentro : (i < 0 ? T.ayuda_inicio : T.ayuda_fuera);
   $("play").textContent = terminado ? T.otra : animando ? T.pausa : i < 0 ? T.empezar : T.seguir;
+  $("reset").textContent = T.reiniciar;   // vuelve a empezar con 1.000 € y sin inversiones
+  $("reset").disabled = i < 0 && !TODAS.some(e => J.ord[e.t] || J.pos[e.t] > 0);
   pintarLista(); pintarPanel();
 }
 
@@ -999,6 +1005,11 @@ function reiniciar() {
   J = nuevoJugador(); i = -1; terminado = false; panelAbierto = null; seguirAlCerrar = false;
   $("resumen").classList.remove("on"); $("toca_ia").style.display = ""; $("toca_tu").style.display = ""; pintar(0);
 }
+$("reset").onclick = () => {
+  cancelAnimationFrame(rafId); rafId = null;
+  robot.classList.remove("abierto"); persona.classList.remove("abierto");
+  reiniciar();
+};
 $("play").onclick = () => {
   if (terminado) { reiniciar(); arrancar(); }
   else if (rafId) parar();
