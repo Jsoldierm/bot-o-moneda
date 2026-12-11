@@ -74,7 +74,7 @@ def _alinear(cierre: pd.Series, calendario: pd.DatetimeIndex) -> pd.Series:
 
 
 def otras_empresas(fechas: pd.DatetimeIndex) -> list[dict]:
-    """Rentabilidad del día siguiente (%) del índice IBEX 35 y de las empresas del IBEX 35 y del S&P 500
+    """Rentabilidad del día siguiente (%) del índice IBEX 35 y de las empresas del IBEX 35, de Europa (unas 490 grandes empresas, pasadas a euros) y del S&P 500
     descargadas con fase7_mercados.py. Las de EE. UU. se pasan a euros con el cambio EUR/USD de cada día.
     Solo entran las que tienen precio desde el primer día del periodo."""
     ibex = pd.concat([_cierre(r) for r in (Path("data/IBEX.csv"), Path("data/2026/IBEX.csv")) if r.exists()])
@@ -86,7 +86,7 @@ def otras_empresas(fechas: pd.DatetimeIndex) -> list[dict]:
     if (carpeta / "nombres.csv").exists():
         nombres = pd.read_csv(carpeta / "nombres.csv").set_index("ticker")
         fx = _cierre(carpeta / "eurusd.csv") if (carpeta / "eurusd.csv").exists() else None
-        for archivo, en_dolares in (("cierres_ibex35.csv", False), ("cierres_sp500.csv", True)):
+        for archivo, en_dolares in (("cierres_ibex35.csv", False), ("cierres_europa.csv", False), ("cierres_sp500.csv", True)):
             if not (carpeta / archivo).exists() or (en_dolares and fx is None):
                 continue
             tabla = pd.read_csv(carpeta / archivo, index_col=0, parse_dates=True)
@@ -107,7 +107,10 @@ def otras_empresas(fechas: pd.DatetimeIndex) -> list[dict]:
             continue
         salida.append({"t": t, "n": str(nombre), "m": mercado, "rx": ",".join(str(int(round(x * 100))) for x in rent),
                        "rent": rent.to_numpy(), "cierre_nativo": nativo[t]})
-    return sorted(salida, key=lambda e: (e["t"] != "^IBEX", e["m"] != "IBEX 35", e["n"].lower()))
+    return sorted(salida, key=lambda e: (e["t"] != "^IBEX", ORDEN_MERCADOS.get(e["m"], 9), e["n"].lower()))
+
+
+ORDEN_MERCADOS = {"IBEX 35": 0, "Europa": 1, "S&P 500": 2}   # orden de la lista del juego
 
 
 HUECOS = 5          # la IA de mercado tiene como mucho 5 empresas a la vez
@@ -611,7 +614,7 @@ button:focus-visible,.pj:focus-visible{outline:2px solid var(--gold);outline-off
 .emp .bots{display:flex;gap:6px}
 .emp{grid-template-columns:1fr auto!important}
 .pto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.lista-emp{max-height:300px;overflow:auto}
+.lista-emp{max-height:300px;overflow:auto;scrollbar-color:var(--line) transparent}
 .emp[hidden]{display:none!important}
 #buscar{width:100%;margin:6px 0 2px;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--text);font:inherit;font-size:.9rem}
 .importes{display:flex;align-items:center;gap:6px;margin:8px 0 2px;color:var(--muted);font-size:.82rem;flex-wrap:wrap}
@@ -843,12 +846,12 @@ function pintarLista() {
 // ---------- Paneles al tocar a los personajes
 const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const libreTu = () => J.cash - TODAS.reduce((s, e) => s + Math.max(J.ord[e.t], 0), 0);
-// Qué empresas enseña la lista: sin buscar, las 5 del proyecto, el índice y las que ya tienes;
-// al buscar, hasta 30 que coincidan por nombre o ticker.
+// Qué empresas enseña la lista: sin buscar, todas (primero las 5 del proyecto y el índice; luego IBEX 35,
+// Europa y S&P 500, bajando con scroll); al buscar, las que coincidan por nombre o ticker.
 function visibles() {
   const f = filtro.trim().toLowerCase();
-  if (!f) return TODAS.filter((e, k) => k < NE || e.t === "^IBEX" || J.pos[e.t] > 0 || J.ord[e.t]);
-  return TODAS.filter(e => e.n.toLowerCase().includes(f) || e.t.toLowerCase().startsWith(f)).slice(0, 30);
+  if (!f) return TODAS;
+  return TODAS.filter(e => e.n.toLowerCase().includes(f) || e.t.toLowerCase().startsWith(f));
 }
 function filasTu() {
   const k = Math.max(i, 0), libre = libreTu(), lista = visibles();

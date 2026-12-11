@@ -29,6 +29,495 @@ SAB.MC,Banco Sabadell,IBEX 35
 SCYR.MC,Sacyr,IBEX 35
 SLR.MC,Solaria,IBEX 35
 UNI.MC,Unicaja,IBEX 35
+ADS.DE,adidas,Europa
+ALV.DE,Allianz,Europa
+BAS.DE,BASF,Europa
+BAYN.DE,Bayer,Europa
+BEI.DE,Beiersdorf,Europa
+BMW.DE,BMW,Europa
+BNR.DE,Brenntag,Europa
+CBK.DE,Commerzbank,Europa
+CON.DE,Continental,Europa
+1COV.DE,Covestro,Europa
+DTG.DE,Daimler Truck,Europa
+DBK.DE,Deutsche Bank,Europa
+DB1.DE,Deutsche Börse,Europa
+DHL.DE,DHL Group,Europa
+DTE.DE,Deutsche Telekom,Europa
+EOAN.DE,E.ON,Europa
+FRE.DE,Fresenius,Europa
+FME.DE,Fresenius Medical Care,Europa
+HNR1.DE,Hannover Rück,Europa
+HEI.DE,Heidelberg Materials,Europa
+HEN3.DE,Henkel,Europa
+IFX.DE,Infineon,Europa
+MBG.DE,Mercedes-Benz,Europa
+MRK.DE,Merck KGaA,Europa
+MTX.DE,MTU Aero Engines,Europa
+MUV2.DE,Munich Re,Europa
+P911.DE,Porsche,Europa
+PAH3.DE,Porsche SE,Europa
+QIA.DE,Qiagen,Europa
+RHM.DE,Rheinmetall,Europa
+RWE.DE,RWE,Europa
+SAP.DE,SAP,Europa
+SRT3.DE,Sartorius,Europa
+SIE.DE,Siemens,Europa
+ENR.DE,Siemens Energy,Europa
+SHL.DE,Siemens Healthineers,Europa
+SY1.DE,Symrise,Europa
+VOW3.DE,Volkswagen,Europa
+VNA.DE,Vonovia,Europa
+ZAL.DE,Zalando,Europa
+LEG.DE,LEG Immobilien,Europa
+TLX.DE,Talanx,Europa
+NEM.DE,Nemetschek,Europa
+G1A.DE,GEA,Europa
+KGX.DE,Kion,Europa
+LHA.DE,Lufthansa,Europa
+PUM.DE,Puma,Europa
+EVK.DE,Evonik,Europa
+HLAG.DE,Hapag-Lloyd,Europa
+AIXA.DE,Aixtron,Europa
+BOSS.DE,Hugo Boss,Europa
+FRA.DE,Fraport,Europa
+HOT.DE,Hochtief,Europa
+8TRA.DE,Traton,Europa
+HAG.DE,Hensoldt,Europa
+RAA.DE,Rational,Europa
+AFX.DE,Carl Zeiss Meditec,Europa
+WCH.DE,Wacker Chemie,Europa
+BC8.DE,Bechtle,Europa
+LXS.DE,Lanxess,Europa
+DHER.DE,Delivery Hero,Europa
+TKA.DE,thyssenkrupp,Europa
+EVD.DE,CTS Eventim,Europa
+KBX.DE,Knorr-Bremse,Europa
+SDF.DE,K+S,Europa
+G24.DE,Scout24,Europa
+TMV.DE,TeamViewer,Europa
+HFG.DE,HelloFresh,Europa
+NDX1.DE,Nordex,Europa
+FNTN.DE,freenet,Europa
+JUN3.DE,Jungheinrich,Europa
+KRN.DE,Krones,Europa
+AC.PA,Accor,Europa
+AI.PA,Air Liquide,Europa
+AIR.PA,Airbus,Europa
+ALO.PA,Alstom,Europa
+CS.PA,AXA,Europa
+BNP.PA,BNP Paribas,Europa
+EN.PA,Bouygues,Europa
+BVI.PA,Bureau Veritas,Europa
+CAP.PA,Capgemini,Europa
+CA.PA,Carrefour,Europa
+ACA.PA,Crédit Agricole,Europa
+BN.PA,Danone,Europa
+AM.PA,Dassault Aviation,Europa
+DSY.PA,Dassault Systèmes,Europa
+EDEN.PA,Edenred,Europa
+ENGI.PA,Engie,Europa
+EL.PA,EssilorLuxottica,Europa
+ERF.PA,Eurofins,Europa
+RMS.PA,Hermès,Europa
+KER.PA,Kering,Europa
+OR.PA,L'Oréal,Europa
+LR.PA,Legrand,Europa
+MC.PA,LVMH,Europa
+ML.PA,Michelin,Europa
+ORA.PA,Orange,Europa
+RI.PA,Pernod Ricard,Europa
+PUB.PA,Publicis,Europa
+RNO.PA,Renault,Europa
+SAF.PA,Safran,Europa
+SGO.PA,Saint-Gobain,Europa
+SAN.PA,Sanofi,Europa
+SU.PA,Schneider Electric,Europa
+GLE.PA,Société Générale,Europa
+STMPA.PA,STMicroelectronics,Europa
+TEP.PA,Teleperformance,Europa
+HO.PA,Thales,Europa
+TTE.PA,TotalEnergies,Europa
+URW.PA,Unibail-Rodamco-Westfield,Europa
+VIE.PA,Veolia,Europa
+DG.PA,Vinci,Europa
+AMUN.PA,Amundi,Europa
+BIM.PA,bioMérieux,Europa
+COV.PA,Covivio,Europa
+GFC.PA,Gecina,Europa
+GET.PA,Getlink,Europa
+IPN.PA,Ipsen,Europa
+SW.PA,Sodexo,Europa
+FR.PA,Valeo,Europa
+RXL.PA,Rexel,Europa
+SPIE.PA,SPIE,Europa
+ELIS.PA,Elis,Europa
+SOI.PA,Soitec,Europa
+SCR.PA,SCOR,Europa
+RCO.PA,Rémy Cointreau,Europa
+FGR.PA,Eiffage,Europa
+NK.PA,Imerys,Europa
+UBI.PA,Ubisoft,Europa
+ADP.PA,Aéroports de Paris,Europa
+ERA.PA,Eramet,Europa
+AF.PA,Air France-KLM,Europa
+TFI.PA,TF1,Europa
+SK.PA,SEB,Europa
+VK.PA,Vallourec,Europa
+NEX.PA,Nexans,Europa
+DIM.PA,Sartorius Stedim,Europa
+RF.PA,Eurazeo,Europa
+WLN.PA,Worldline,Europa
+AKE.PA,Arkema,Europa
+LI.PA,Klépierre,Europa
+BOL.PA,Bolloré,Europa
+SOP.PA,Sopra Steria,Europa
+ADYEN.AS,Adyen,Europa
+AD.AS,Ahold Delhaize,Europa
+AKZA.AS,Akzo Nobel,Europa
+ASM.AS,ASM International,Europa
+ASML.AS,ASML,Europa
+ASRNL.AS,ASR Nederland,Europa
+BESI.AS,BE Semiconductor,Europa
+DSFIR.AS,DSM-Firmenich,Europa
+EXO.AS,Exor,Europa
+HEIA.AS,Heineken,Europa
+IMCD.AS,IMCD,Europa
+INGA.AS,ING,Europa
+KPN.AS,KPN,Europa
+NN.AS,NN Group,Europa
+PHIA.AS,Philips,Europa
+PRX.AS,Prosus,Europa
+RAND.AS,Randstad,Europa
+WKL.AS,Wolters Kluwer,Europa
+AGN.AS,Aegon,Europa
+ABN.AS,ABN AMRO,Europa
+SBMO.AS,SBM Offshore,Europa
+AALB.AS,Aalberts,Europa
+VPK.AS,Vopak,Europa
+UMG.AS,Universal Music,Europa
+FUR.AS,Fugro,Europa
+ARCAD.AS,Arcadis,Europa
+HEIO.AS,Heineken Holding,Europa
+ABI.BR,AB InBev,Europa
+ARGX.BR,argenx,Europa
+UCB.BR,UCB,Europa
+KBC.BR,KBC,Europa
+SOLB.BR,Solvay,Europa
+SYENS.BR,Syensqo,Europa
+AGS.BR,Ageas,Europa
+ACKB.BR,Ackermans & van Haaren,Europa
+GBLB.BR,GBL,Europa
+SOF.BR,Sofina,Europa
+ELI.BR,Elia,Europa
+UMI.BR,Umicore,Europa
+DIE.BR,D'Ieteren,Europa
+LOTB.BR,Lotus Bakeries,Europa
+WDP.BR,WDP,Europa
+AED.BR,Aedifica,Europa
+PROX.BR,Proximus,Europa
+ENEL.MI,Enel,Europa
+ENI.MI,Eni,Europa
+RACE.MI,Ferrari,Europa
+ISP.MI,Intesa Sanpaolo,Europa
+UCG.MI,UniCredit,Europa
+STLAM.MI,Stellantis,Europa
+G.MI,Generali,Europa
+PST.MI,Poste Italiane,Europa
+TRN.MI,Terna,Europa
+SRG.MI,Snam,Europa
+MB.MI,Mediobanca,Europa
+BAMI.MI,Banco BPM,Europa
+BPE.MI,BPER Banca,Europa
+FBK.MI,FinecoBank,Europa
+PRY.MI,Prysmian,Europa
+MONC.MI,Moncler,Europa
+LDO.MI,Leonardo,Europa
+CPR.MI,Campari,Europa
+TIT.MI,Telecom Italia,Europa
+A2A.MI,A2A,Europa
+HER.MI,Hera,Europa
+IG.MI,Italgas,Europa
+REC.MI,Recordati,Europa
+DIA.MI,DiaSorin,Europa
+AMP.MI,Amplifon,Europa
+NEXI.MI,Nexi,Europa
+IVG.MI,Iveco,Europa
+PIRC.MI,Pirelli,Europa
+INW.MI,Inwit,Europa
+BMED.MI,Banca Mediolanum,Europa
+UNI.MI,Unipol,Europa
+AZM.MI,Azimut,Europa
+BC.MI,Brunello Cucinelli,Europa
+SPM.MI,Saipem,Europa
+TEN.MI,Tenaris,Europa
+BMPS.MI,Monte dei Paschi,Europa
+ERG.MI,ERG,Europa
+IP.MI,Interpump,Europa
+BZU.MI,Buzzi,Europa
+NOKIA.HE,Nokia,Europa
+NDA-FI.HE,Nordea,Europa
+SAMPO.HE,Sampo,Europa
+KNEBV.HE,Kone,Europa
+NESTE.HE,Neste,Europa
+UPM.HE,UPM,Europa
+STERV.HE,Stora Enso,Europa
+FORTUM.HE,Fortum,Europa
+WRT1V.HE,Wärtsilä,Europa
+ELISA.HE,Elisa,Europa
+METSO.HE,Metso,Europa
+KESKOB.HE,Kesko,Europa
+OUT1V.HE,Outokumpu,Europa
+HUH1V.HE,Huhtamäki,Europa
+ORNBV.HE,Orion,Europa
+VALMT.HE,Valmet,Europa
+KCR.HE,Konecranes,Europa
+TIETO.HE,Tietoevry,Europa
+BIRG.IR,Bank of Ireland,Europa
+A5G.IR,AIB,Europa
+KRZ.IR,Kerry Group,Europa
+KRX.IR,Kingspan,Europa
+GL9.IR,Glanbia,Europa
+RYA.IR,Ryanair,Europa
+EDP.LS,EDP,Europa
+EDPR.LS,EDP Renováveis,Europa
+GALP.LS,Galp,Europa
+JMT.LS,Jerónimo Martins,Europa
+BCP.LS,BCP,Europa
+NOS.LS,NOS,Europa
+SON.LS,Sonae,Europa
+NVG.LS,Navigator,Europa
+RENE.LS,REN,Europa
+EBS.VI,Erste Group,Europa
+OMV.VI,OMV,Europa
+VER.VI,Verbund,Europa
+VOE.VI,voestalpine,Europa
+RBI.VI,Raiffeisen,Europa
+ANDR.VI,Andritz,Europa
+WIE.VI,Wienerberger,Europa
+BG.VI,BAWAG,Europa
+POST.VI,Österreichische Post,Europa
+SHEL.L,Shell,Europa
+AZN.L,AstraZeneca,Europa
+HSBA.L,HSBC,Europa
+ULVR.L,Unilever,Europa
+BP.L,BP,Europa
+GSK.L,GSK,Europa
+RIO.L,Rio Tinto,Europa
+REL.L,RELX,Europa
+DGE.L,Diageo,Europa
+BATS.L,British American Tobacco,Europa
+LSEG.L,London Stock Exchange,Europa
+GLEN.L,Glencore,Europa
+BARC.L,Barclays,Europa
+LLOY.L,Lloyds,Europa
+NWG.L,NatWest,Europa
+RR.L,Rolls-Royce,Europa
+BA.L,BAE Systems,Europa
+NG.L,National Grid,Europa
+CPG.L,Compass,Europa
+AAL.L,Anglo American,Europa
+PRU.L,Prudential,Europa
+VOD.L,Vodafone,Europa
+TSCO.L,Tesco,Europa
+HLN.L,Haleon,Europa
+EXPN.L,Experian,Europa
+AV.L,Aviva,Europa
+LGEN.L,Legal & General,Europa
+IMB.L,Imperial Brands,Europa
+RKT.L,Reckitt,Europa
+SSE.L,SSE,Europa
+STAN.L,Standard Chartered,Europa
+ABF.L,Associated British Foods,Europa
+ANTO.L,Antofagasta,Europa
+BT-A.L,BT,Europa
+BNZL.L,Bunzl,Europa
+CNA.L,Centrica,Europa
+CRDA.L,Croda,Europa
+DCC.L,DCC,Europa
+ENT.L,Entain,Europa
+FRES.L,Fresnillo,Europa
+HLMA.L,Halma,Europa
+IHG.L,InterContinental Hotels,Europa
+III.L,3i,Europa
+INF.L,Informa,Europa
+ITRK.L,Intertek,Europa
+JD.L,JD Sports,Europa
+KGF.L,Kingfisher,Europa
+LAND.L,Land Securities,Europa
+MKS.L,Marks & Spencer,Europa
+MNDI.L,Mondi,Europa
+NXT.L,Next,Europa
+PSON.L,Pearson,Europa
+PSN.L,Persimmon,Europa
+RTO.L,Rentokil,Europa
+SGE.L,Sage,Europa
+SBRY.L,Sainsbury's,Europa
+SDR.L,Schroders,Europa
+SGRO.L,Segro,Europa
+SMIN.L,Smiths,Europa
+SN.L,Smith & Nephew,Europa
+SPX.L,Spirax,Europa
+SVT.L,Severn Trent,Europa
+UU.L,United Utilities,Europa
+WPP.L,WPP,Europa
+WTB.L,Whitbread,Europa
+AUTO.L,Auto Trader,Europa
+BKG.L,Berkeley,Europa
+BRBY.L,Burberry,Europa
+EZJ.L,easyJet,Europa
+HIK.L,Hikma,Europa
+HWDN.L,Howden,Europa
+ICG.L,ICG,Europa
+RMV.L,Rightmove,Europa
+TW.L,Taylor Wimpey,Europa
+WEIR.L,Weir,Europa
+MNG.L,M&G,Europa
+ADM.L,Admiral,Europa
+BEZ.L,Beazley,Europa
+CCH.L,Coca-Cola HBC,Europa
+DPLM.L,Diploma,Europa
+AAF.L,Airtel Africa,Europa
+IMI.L,IMI,Europa
+STJ.L,St James's Place,Europa
+UTG.L,Unite,Europa
+BME.L,B&M,Europa
+LMP.L,LondonMetric,Europa
+HSX.L,Hiscox,Europa
+SMDS.L,DS Smith,Europa
+WISE.L,Wise,Europa
+NESN.SW,Nestlé,Europa
+NOVN.SW,Novartis,Europa
+UBSG.SW,UBS,Europa
+ZURN.SW,Zurich Insurance,Europa
+ABBN.SW,ABB,Europa
+CFR.SW,Richemont,Europa
+LONN.SW,Lonza,Europa
+SIKA.SW,Sika,Europa
+GIVN.SW,Givaudan,Europa
+ALC.SW,Alcon,Europa
+HOLN.SW,Holcim,Europa
+SREN.SW,Swiss Re,Europa
+PGHN.SW,Partners Group,Europa
+SCMN.SW,Swisscom,Europa
+GEBN.SW,Geberit,Europa
+SLHN.SW,Swiss Life,Europa
+SOON.SW,Sonova,Europa
+LOGN.SW,Logitech,Europa
+KNIN.SW,Kuehne+Nagel,Europa
+STMN.SW,Straumann,Europa
+SGSN.SW,SGS,Europa
+SCHP.SW,Schindler,Europa
+UHR.SW,Swatch,Europa
+BAER.SW,Julius Bär,Europa
+VACN.SW,VAT Group,Europa
+LISN.SW,Lindt,Europa
+EMSN.SW,EMS-Chemie,Europa
+TEMN.SW,Temenos,Europa
+BARN.SW,Barry Callebaut,Europa
+SPSN.SW,Swiss Prime Site,Europa
+ADEN.SW,Adecco,Europa
+CLN.SW,Clariant,Europa
+BEAN.SW,Belimo,Europa
+SQN.SW,Swissquote,Europa
+PSPN.SW,PSP Swiss Property,Europa
+FHZN.SW,Flughafen Zürich,Europa
+SUN.SW,Sulzer,Europa
+BUCN.SW,Bucher,Europa
+GF.SW,Georg Fischer,Europa
+ATCO-A.ST,Atlas Copco,Europa
+INVE-B.ST,Investor,Europa
+VOLV-B.ST,Volvo,Europa
+ERIC-B.ST,Ericsson,Europa
+HM-B.ST,H&M,Europa
+SEB-A.ST,SEB,Europa
+SHB-A.ST,Handelsbanken,Europa
+SWED-A.ST,Swedbank,Europa
+ASSA-B.ST,Assa Abloy,Europa
+SAND.ST,Sandvik,Europa
+HEXA-B.ST,Hexagon,Europa
+ESSITY-B.ST,Essity,Europa
+EVO.ST,Evolution,Europa
+SKF-B.ST,SKF,Europa
+ALFA.ST,Alfa Laval,Europa
+EPI-A.ST,Epiroc,Europa
+TELIA.ST,Telia,Europa
+BOL.ST,Boliden,Europa
+SCA-B.ST,SCA,Europa
+SAAB-B.ST,Saab,Europa
+NIBE-B.ST,NIBE,Europa
+INDU-C.ST,Industrivärden,Europa
+LIFCO-B.ST,Lifco,Europa
+ADDT-B.ST,Addtech,Europa
+GETI-B.ST,Getinge,Europa
+KINV-B.ST,Kinnevik,Europa
+TEL2-B.ST,Tele2,Europa
+SKA-B.ST,Skanska,Europa
+TREL-B.ST,Trelleborg,Europa
+HUSQ-B.ST,Husqvarna,Europa
+CAST.ST,Castellum,Europa
+ELUX-B.ST,Electrolux,Europa
+INDT.ST,Indutrade,Europa
+BEIJ-B.ST,Beijer Ref,Europa
+SECU-B.ST,Securitas,Europa
+AXFO.ST,Axfood,Europa
+HOLM-B.ST,Holmen,Europa
+LATO-B.ST,Latour,Europa
+SAGA-B.ST,Sagax,Europa
+EQT.ST,EQT,Europa
+SSAB-A.ST,SSAB,Europa
+AAK.ST,AAK,Europa
+NOVO-B.CO,Novo Nordisk,Europa
+DSV.CO,DSV,Europa
+ORSTED.CO,Ørsted,Europa
+MAERSK-B.CO,Maersk,Europa
+CARL-B.CO,Carlsberg,Europa
+COLO-B.CO,Coloplast,Europa
+DANSKE.CO,Danske Bank,Europa
+GMAB.CO,Genmab,Europa
+VWS.CO,Vestas,Europa
+PNDORA.CO,Pandora,Europa
+NSIS-B.CO,Novonesis,Europa
+TRYG.CO,Tryg,Europa
+DEMANT.CO,Demant,Europa
+GN.CO,GN Store Nord,Europa
+ROCK-B.CO,Rockwool,Europa
+AMBU-B.CO,Ambu,Europa
+JYSK.CO,Jyske Bank,Europa
+ISS.CO,ISS,Europa
+NKT.CO,NKT,Europa
+ZEAL.CO,Zealand Pharma,Europa
+BAVA.CO,Bavarian Nordic,Europa
+FLS.CO,FLSmidth,Europa
+RBREW.CO,Royal Unibrew,Europa
+EQNR.OL,Equinor,Europa
+DNB.OL,DNB,Europa
+TEL.OL,Telenor,Europa
+MOWI.OL,Mowi,Europa
+NHY.OL,Norsk Hydro,Europa
+ORK.OL,Orkla,Europa
+YAR.OL,Yara,Europa
+AKRBP.OL,Aker BP,Europa
+KOG.OL,Kongsberg,Europa
+GJF.OL,Gjensidige,Europa
+SALM.OL,SalMar,Europa
+STB.OL,Storebrand,Europa
+SUBC.OL,Subsea 7,Europa
+TOM.OL,Tomra,Europa
+AKER.OL,Aker,Europa
+FRO.OL,Frontline,Europa
+NOD.OL,Nordic Semiconductor,Europa
+BAKKA.OL,Bakkafrost,Europa
+PKO.WA,PKO BP,Europa
+PZU.WA,PZU,Europa
+PEO.WA,Pekao,Europa
+PKN.WA,Orlen,Europa
+KGH.WA,KGHM,Europa
+LPP.WA,LPP,Europa
+DNP.WA,Dino,Europa
+CDR.WA,CD Projekt,Europa
+ALE.WA,Allegro,Europa
+MBK.WA,mBank,Europa
 MMM,3M,S&P 500
 AOS,A. O. Smith,S&P 500
 ABT,Abbott Laboratories,S&P 500

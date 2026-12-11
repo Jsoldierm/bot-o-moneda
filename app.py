@@ -841,7 +841,7 @@ with t_aprende:
     @st.cache_data(show_spinner=L("Preparando el juego… (la primera vez tarda hasta un minuto)",
                                  "Preparing the game… (the first time takes up to a minute)"))
     def datos_juego(periodo: str, columna: str, mercado: bool) -> dict:
-        """Prepara (una sola vez) los datos del juego: tus 5 empresas, el IBEX 35 y el S&P 500 si los descargaste,
+        """Prepara (una sola vez) los datos del juego: tus 5 empresas, el IBEX 35, Europa y el S&P 500 si los descargaste,
         y, si mercado=True, la IA que puede invertir en cualquier empresa."""
         return carrera.datos(D["pred"][periodo], columna, mercado)
 
@@ -849,11 +849,11 @@ with t_aprende:
     html(f'<h3 class="sub">{L("Juega: tu oficina contra la de la IA", "Play: your office against the AI’s")}</h3>'
          + L('<p class="lead">Cada uno tiene 1.000 € y su oficina. El robot es una IA que invierte sola. '
              'El personaje con sudadera eres <b>tú</b>: <b>tócalo</b> para poner tu dinero en cualquier empresa del '
-             'IBEX 35 o del S&P 500 o venderlo. Toca al robot para ver dónde ha invertido. Los días pasan solos con los '
+             'IBEX 35, de Europa o del S&P 500 o venderlo. Toca al robot para ver dónde ha invertido. Los días pasan solos con los '
              'precios reales y al final verás el resultado de cada inversión.</p>',
              '<p class="lead">Each of you has €1,000 and an office. The robot is an AI that invests on its own. '
-             'The character in the hoodie is <b>you</b>: <b>tap it</b> to put your money in any IBEX 35 '
-             'or S&P 500 company or to sell. Tap the robot to see where it has invested. The days go by on their own with '
+             'The character in the hoodie is <b>you</b>: <b>tap it</b> to put your money in any IBEX 35, '
+             'European or S&P 500 company or to sell. Tap the robot to see where it has invested. The days go by on their own with '
              'real prices, and at the end you will see the result of each investment.</p>'))
     c1, c2 = st.columns([1, 1])
     with c1:
