@@ -875,7 +875,7 @@ function pintarPanel() {
   if (panelAbierto === "tu") {
     h = '<div class="cab"><div><h3>' + T.p_tu + '</h3><p>' + T.efectivo + ' <b>' + fmtEur(Math.max(libreTu(), 0)) + '</b> · ' + T.invertido + ' <b>' + fmtEur(invertido(J)) + '</b></p></div>'
       + '<button class="cerrar" type="button" aria-label="' + T.cerrar + '">×</button></div>'
-      + '<div class="importes" role="group">' + T.importe + ' ' + [["100", "100 €"], ["250", "250 €"], ["todo", T.todo]].map(([v, l]) =>
+      + '<div class="importes" role="group">' + T.importe + ' ' + [["50", "50 €"], ["100", "100 €"], ["250", "250 €"], ["todo", T.todo]].map(([v, l]) =>
         '<button type="button" class="imp" data-imp="' + v + '" aria-pressed="' + (importe === v) + '">' + (EN && v !== "todo" ? "€" + v : l) + '</button>').join("") + '</div>'
       + (TODAS.length > NE + 1 ? '<input id="buscar" type="search" autocomplete="off" placeholder="' + T.buscar + ' (' + TODAS.length + ')" value="' + esc(filtro) + '">' : '')
       + '<div class="filas-emp lista-emp">' + filasTu() + '</div><p class="pie">' + T.pie_tu + '</p>';
