@@ -938,6 +938,14 @@ with t_aprende:
         "vacio": L("Aún no has invertido. Aquí verás cuánto has metido en cada empresa y cuánto ganas o pierdes.",
                    "You have not invested yet. Here you will see how much you put in each company and how much you win or lose."),
         "t_resumen": L("Resultado final", "Final result"),
+        "t_hist": L("Tus partidas anteriores", "Your previous games"),
+        "hist_aqui": L("se guardan solo en este navegador", "saved only in this browser"),
+        "hist_vacio": L("Cuando termines una partida, aquí verás sus datos y una foto de la gráfica.",
+                        "When you finish a game, its data and a picture of the chart will appear here."),
+        "borrar_hist": L("Borrar historial", "Clear history"), "csv_hist": L("Descargar datos (CSV)", "Download data (CSV)"),
+        "borrar_seguro": L("¿Borrar todas las partidas guardadas en este navegador?", "Delete all games saved in this browser?"),
+        "descargar_foto": L("Descargar foto", "Download picture"), "foto_alt": L("Gráfica de la partida", "Chart of the game"),
+        "jugada": L("Jugada el", "Played on"), "operaciones": L("Operaciones", "Trades"), "comisiones": L("Comisiones", "Fees"),
         "msg_gana_bh": L("¡Has ganado incluso a comprar y no tocar! Juega otra vez o cambia de periodo: ¿era habilidad o suerte?",
                          "You even beat buy and hold! Play again or change the period: was it skill or luck?"),
         "msg_gana_ia": L("Has ganado a la IA, pero comprar y no tocar ha ganado a los dos. Operar mucho cuesta comisiones y es fácil salirse justo antes de una subida.",
@@ -959,7 +967,7 @@ with t_aprende:
                   "close, 0.1% fee, everything sold on the last day). The days just go by fast: every figure is the "
                   "one for the date shown above."),
     }
-    components.html(carrera.html(datos_juego(per_c, col_c, mercado_c), textos_c, EN), height=1500)
+    components.html(carrera.html(datos_juego(per_c, col_c, mercado_c), textos_c, EN), height=1800)
 
 
 # ================================================================== 7. RESEÑAS

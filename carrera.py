@@ -650,6 +650,21 @@ tr.abierta td{color:var(--muted);font-style:italic}
 .resumen .msg{line-height:1.5;font-size:.92rem;margin:0}
 .nota{color:var(--muted);font-size:.76rem;line-height:1.45;margin:10px 0 0}
 
+/* Historial de partidas (se guarda en este navegador) */
+.hist-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hist-cab h4{margin:0}
+.hist-cab .bots{display:flex;gap:6px}
+.hist-cab button,.partida button{min-height:34px;padding:.3rem .8rem;font-size:.8rem}
+.hist{display:flex;gap:10px;overflow-x:auto;padding:8px 0 6px;scrollbar-color:var(--line) transparent}
+.partida{flex:0 0 250px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.8rem}
+.partida img{width:100%;height:auto;display:block;border-radius:8px;background:var(--ink);margin-bottom:8px}
+.partida .cuando{color:var(--muted);font-size:.74rem}
+.partida .per{font-weight:700;margin:2px 0 6px}
+.partida .res{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;margin-bottom:6px}
+.partida .res span:nth-child(3n+2),.partida .res span:nth-child(3n){text-align:right;font-weight:650}
+.partida .emps{color:var(--muted);font-size:.74rem;line-height:1.35;margin-bottom:8px;min-height:2em}
+.partida .gana{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px}
+
 /* personajes */
 .sombra{fill:#000;opacity:.35}
 .ojos rect{fill:var(--bot)} .boca{stroke:var(--bot)} .pecho{stroke:var(--muted)}
@@ -730,6 +745,9 @@ tr.abierta td{color:var(--muted);font-style:italic}
   <h4 id="t_lista"></h4>
   <div class="lista" id="lista"></div>
   <p class="nota" id="nota"></p>
+  <div class="hist-cab"><h4 id="t_hist"></h4>
+    <div class="bots"><button id="csv_hist" type="button" class="sec"></button><button id="borrar_hist" type="button" class="sec"></button></div></div>
+  <div class="hist" id="hist"></div>
 </div>
 <script>
 const D = __DATOS__, T = __TEXTOS__, EN = __EN__;
@@ -989,7 +1007,85 @@ function terminar(ahora) {
   $("resumen").innerHTML = "<b>" + T.t_resumen + "</b><div class='filas'>"
     + filas.map((f, n) => "<span>" + (n + 1) + ". " + f[0] + "</span><b>" + fmtEur(f[1]) + "</b>").join("") + "</div><p class='msg'>" + msg + "</p>";
   $("resumen").classList.add("on");
+  guardarPartida(tu, ia, bh);
 }
+
+// ---------- Historial: cada partida terminada se guarda en este navegador (datos + foto de la gráfica)
+const CLAVE_HIST = "bot_o_moneda_partidas_v1", MAX_HIST = 12;
+function leerHist() { try { return JSON.parse(localStorage.getItem(CLAVE_HIST)) || []; } catch (e) { return []; } }
+function escribirHist(h) {
+  for (let n = h.length; n > 0; n--) {   // si no cabe, se quitan las más antiguas
+    try { localStorage.setItem(CLAVE_HIST, JSON.stringify(h.slice(0, n))); return true; } catch (e) {}
+  }
+  return false;
+}
+function fotoSVG(tu, ia, bh) {           // la gráfica final con los tres resultados, como imagen SVG
+  const g = document.querySelector(".grafica").cloneNode(true);
+  const lin = ["base", "l_bh", "l_ia", "l_tu"].map(id => { const e = g.querySelector("#" + id); e.removeAttribute("id");
+    e.removeAttribute("vector-effect"); return e.outerHTML; }).join("");
+  const esc = x => String(x).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+  const txt = (x, col, nombre, v) => '<text x="' + x + '" y="22" fill="' + col + '" font-size="12">' + esc(nombre) + "</text>"
+    + '<text x="' + x + '" y="46" fill="' + col + '" font-size="21" font-weight="700">' + esc(fmtEur(v)) + "</text>";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" font-family="system-ui,sans-serif">'
+    + '<rect width="600" height="190" rx="10" fill="#111821"/>'
+    + txt(16, "#E3B341", T.n_tu, tu) + txt(216, "#8AB4F8", T.n_ia, ia) + txt(416, "#97A6B6", T.bh, bh)
+    + '<text x="16" y="182" fill="#97A6B6" font-size="12">' + esc(fmtFecha(D.fechas[0]) + " – " + fmtFecha(D.fechas[N - 1]) + " · " + T.modelo) + "</text>"
+    + '<g transform="translate(0,56) scale(1,1.08)" stroke-width="2">' + lin + "</g></svg>";
+}
+function guardarPartida(tu, ia, bh) {
+  const emps = TODAS.filter(e => J.metido[e.t] > 0).map(e => e.n);
+  const h = leerHist();
+  h.unshift({ jugada: new Date().toISOString(), desde: D.fechas[0], hasta: D.fechas[N - 1], modelo: T.modelo,
+              tu: Math.round(tu * 100) / 100, ia: Math.round(ia * 100) / 100, bh: Math.round(bh * 100) / 100,
+              ops: J.ops, com: Math.round(J.com * 100) / 100, emps, foto: fotoSVG(tu, ia, bh) });
+  escribirHist(h.slice(0, MAX_HIST)); pintarHist();
+}
+const urlFoto = p => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p.foto);
+function descargar(nombre, url) { const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); }
+function descargarFoto(p) {              // la foto en PNG
+  const img = new Image();
+  img.onload = () => { const c = document.createElement("canvas"); c.width = 1200; c.height = 380;
+    c.getContext("2d").drawImage(img, 0, 0, 1200, 380);
+    descargar("partida-" + p.jugada.slice(0, 16).replace(/[:T]/g, "-") + ".png", c.toDataURL("image/png")); };
+  img.src = urlFoto(p);
+}
+function pintarHist() {
+  const h = leerHist(), caja = $("hist");
+  $("t_hist").innerHTML = T.t_hist + " <small>" + T.hist_aqui + "</small>";
+  $("borrar_hist").textContent = T.borrar_hist; $("csv_hist").textContent = T.csv_hist;
+  $("borrar_hist").disabled = $("csv_hist").disabled = !h.length;
+  caja.textContent = "";
+  if (!h.length) { const v = document.createElement("p"); v.className = "vacio"; v.textContent = T.hist_vacio; caja.appendChild(v); return; }
+  h.forEach(p => {
+    const d = document.createElement("div"); d.className = "partida";
+    const img = document.createElement("img"); img.src = urlFoto(p); img.alt = T.foto_alt; d.appendChild(img);
+    const cuando = new Date(p.jugada);
+    const add = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; d.appendChild(e); return e; };
+    add("div", "cuando", T.jugada + " " + cuando.toLocaleString(EN ? "en-GB" : "es-ES", { dateStyle: "short", timeStyle: "short" }));
+    add("div", "per", corta(p.desde) + " – " + corta(p.hasta) + " · " + p.modelo);
+    const res = add("div", "res", "");
+    const mejor = Math.max(p.tu, p.ia, p.bh);
+    [[T.n_tu, p.tu, "#E3B341"], [T.n_ia, p.ia, "#8AB4F8"], [T.bh, p.bh, "#97A6B6"]].forEach(([n, v, col]) => {
+      const a = document.createElement("span"); a.textContent = n; a.style.color = col;
+      if (v === mejor) { const g = document.createElement("span"); g.className = "gana"; g.textContent = "1.º"; g.style.background = col; g.style.color = "#0A0E13"; if (EN) g.textContent = "1st"; a.appendChild(g); }
+      const b = document.createElement("span"); b.textContent = fmtEur(v);
+      const c = document.createElement("span"); c.textContent = fmtPct((v / CAP - 1) * 100); c.style.color = v >= CAP ? "var(--up)" : "var(--down)";
+      res.append(a, b, c);
+    });
+    add("div", "emps", T.operaciones + " " + p.ops + " · " + T.comisiones + " " + fmtEur(p.com) + (p.emps.length ? " · " + p.emps.join(", ") : ""));
+    const bt = document.createElement("button"); bt.type = "button"; bt.className = "sec"; bt.textContent = T.descargar_foto;
+    bt.onclick = () => descargarFoto(p); d.appendChild(bt);
+    caja.appendChild(d);
+  });
+}
+$("borrar_hist").onclick = () => { if (confirm(T.borrar_seguro)) { try { localStorage.removeItem(CLAVE_HIST); } catch (e) {} pintarHist(); } };
+$("csv_hist").onclick = () => {
+  const q = x => '"' + String(x).replace(/"/g, '""') + '"';
+  const filas = [["jugada", "desde", "hasta", "modelo", "tu_eur", "ia_eur", "comprar_y_no_tocar_eur", "operaciones", "comisiones_eur", "empresas"]]
+    .concat(leerHist().map(p => [p.jugada, p.desde, p.hasta, p.modelo, p.tu, p.ia, p.bh, p.ops, p.com, p.emps.join(" | ")]));
+  descargar("partidas.csv", "data:text/csv;charset=utf-8," + encodeURIComponent("\ufeff" + filas.map(f => f.map(q).join(",")).join("\n")));
+};
+pintarHist();
 function bucle(ahora) {
   const objetivo = Math.min(N - 1, Math.floor((ahora - t0) / msDia));
   if (objetivo > i) {
