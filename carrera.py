@@ -654,15 +654,34 @@ tr.abierta td{color:var(--muted);font-style:italic}
 .hist-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
 .hist-cab h4{margin:0}
 .hist-cab .bots{display:flex;gap:6px}
-.hist-cab button,.partida button{min-height:34px;padding:.3rem .8rem;font-size:.8rem}
+.hist-cab button,.det button{min-height:34px;padding:.3rem .8rem;font-size:.8rem}
 .hist{display:flex;gap:10px;overflow-x:auto;padding:8px 0 6px;scrollbar-color:var(--line) transparent}
-.partida{flex:0 0 250px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.8rem}
+.partida{flex:0 0 250px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.8rem;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+@media (hover:hover){.partida:hover{border-color:var(--gold)}}
+.partida:active{transform:scale(.98)}
+.partida:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .partida img{width:100%;height:auto;display:block;border-radius:8px;background:var(--ink);margin-bottom:8px}
 .partida .cuando{color:var(--muted);font-size:.74rem}
 .partida .per{font-weight:700;margin:2px 0 6px}
 .partida .res{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;margin-bottom:6px}
 .partida .res span:nth-child(3n+2),.partida .res span:nth-child(3n){text-align:right;font-weight:650}
 .partida .emps{color:var(--muted);font-size:.74rem;line-height:1.35;margin-bottom:8px;min-height:2em}
+.hist-pista{color:var(--muted);font-size:.78rem;margin:2px 0 0}
+.det{display:none;background:var(--surf);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:8px}
+.det.on{display:block}
+.det .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.det .cab b{display:block;font-size:1rem;font-weight:750;font-stretch:108%}
+.det .cab span{color:var(--muted);font-size:.8rem}
+.det .cuerpo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+@media (max-width:900px){.det .cuerpo{grid-template-columns:1fr}}
+.hist[hidden],.hist-pista[hidden]{display:none}
+.det td:first-child{white-space:normal}
+.det img{width:100%;height:auto;display:block;border-radius:10px;background:var(--ink)}
+.det table{font-size:.85rem}
+.det td,.det th{padding:.35rem .3rem}
+.det .msg{margin:8px 0 0;font-size:.88rem;line-height:1.45}
+.det .extra{color:var(--muted);font-size:.8rem;margin:8px 0 0;line-height:1.45}
+.det h5{margin:12px 0 2px;font-size:.85rem;font-weight:700}
 .partida .gana{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px}
 
 /* personajes */
@@ -746,8 +765,10 @@ tr.abierta td{color:var(--muted);font-style:italic}
   <div class="lista" id="lista"></div>
   <p class="nota" id="nota"></p>
   <div class="hist-cab"><h4 id="t_hist"></h4>
-    <div class="bots"><button id="csv_hist" type="button" class="sec"></button><button id="borrar_hist" type="button" class="sec"></button></div></div>
+    <div class="bots"><button id="borrar_hist" type="button" class="sec"></button></div></div>
+  <p class="hist-pista" id="hist_pista"></p>
   <div class="hist" id="hist"></div>
+  <div class="det" id="hist_det" role="region" aria-live="polite"></div>
 </div>
 <script>
 const D = __DATOS__, T = __TEXTOS__, EN = __EN__;
@@ -1037,27 +1058,23 @@ function guardarPartida(tu, ia, bh) {
   const h = leerHist();
   h.unshift({ jugada: new Date().toISOString(), desde: D.fechas[0], hasta: D.fechas[N - 1], modelo: T.modelo,
               tu: Math.round(tu * 100) / 100, ia: Math.round(ia * 100) / 100, bh: Math.round(bh * 100) / 100,
-              ops: J.ops, com: Math.round(J.com * 100) / 100, emps, foto: fotoSVG(tu, ia, bh) });
+              ops: J.ops, com: Math.round(J.com * 100) / 100, emps, foto: fotoSVG(tu, ia, bh),
+              det: TODAS.filter(e => J.metido[e.t] > 0).map(e => [e.n, Math.round(J.metido[e.t] * 100) / 100, Math.round(J.sacado[e.t] * 100) / 100]) });
   escribirHist(h.slice(0, MAX_HIST)); pintarHist();
 }
 const urlFoto = p => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p.foto);
-function descargar(nombre, url) { const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); }
-function descargarFoto(p) {              // la foto en PNG
-  const img = new Image();
-  img.onload = () => { const c = document.createElement("canvas"); c.width = 1200; c.height = 380;
-    c.getContext("2d").drawImage(img, 0, 0, 1200, 380);
-    descargar("partida-" + p.jugada.slice(0, 16).replace(/[:T]/g, "-") + ".png", c.toDataURL("image/png")); };
-  img.src = urlFoto(p);
-}
 function pintarHist() {
   const h = leerHist(), caja = $("hist");
   $("t_hist").innerHTML = T.t_hist + " <small>" + T.hist_aqui + "</small>";
-  $("borrar_hist").textContent = T.borrar_hist; $("csv_hist").textContent = T.csv_hist;
-  $("borrar_hist").disabled = $("csv_hist").disabled = !h.length;
-  caja.textContent = "";
+  $("borrar_hist").textContent = T.borrar_hist; $("borrar_hist").disabled = !h.length;
+  $("hist_pista").textContent = h.length ? T.hist_pista : "";
+  caja.textContent = ""; $("hist_det").classList.remove("on"); caja.hidden = false;
   if (!h.length) { const v = document.createElement("p"); v.className = "vacio"; v.textContent = T.hist_vacio; caja.appendChild(v); return; }
   h.forEach(p => {
     const d = document.createElement("div"); d.className = "partida";
+    d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-label", T.ver_partida);
+    d.onclick = () => verPartida(p);
+    d.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); verPartida(p); } };
     const img = document.createElement("img"); img.src = urlFoto(p); img.alt = T.foto_alt; d.appendChild(img);
     const cuando = new Date(p.jugada);
     const add = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; d.appendChild(e); return e; };
@@ -1073,18 +1090,43 @@ function pintarHist() {
       res.append(a, b, c);
     });
     add("div", "emps", T.operaciones + " " + p.ops + " · " + T.comisiones + " " + fmtEur(p.com) + (p.emps.length ? " · " + p.emps.join(", ") : ""));
-    const bt = document.createElement("button"); bt.type = "button"; bt.className = "sec"; bt.textContent = T.descargar_foto;
-    bt.onclick = () => descargarFoto(p); d.appendChild(bt);
     caja.appendChild(d);
   });
 }
 $("borrar_hist").onclick = () => { if (confirm(T.borrar_seguro)) { try { localStorage.removeItem(CLAVE_HIST); } catch (e) {} pintarHist(); } };
-$("csv_hist").onclick = () => {
-  const q = x => '"' + String(x).replace(/"/g, '""') + '"';
-  const filas = [["jugada", "desde", "hasta", "modelo", "tu_eur", "ia_eur", "comprar_y_no_tocar_eur", "operaciones", "comisiones_eur", "empresas"]]
-    .concat(leerHist().map(p => [p.jugada, p.desde, p.hasta, p.modelo, p.tu, p.ia, p.bh, p.ops, p.com, p.emps.join(" | ")]));
-  descargar("partidas.csv", "data:text/csv;charset=utf-8," + encodeURIComponent("\ufeff" + filas.map(f => f.map(q).join(",")).join("\n")));
-};
+function verPartida(p) {                 // la partida en grande, con todos sus datos
+  const det = $("hist_det"), caja = $("hist"); det.textContent = "";
+  const el = (tag, padre, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; padre.appendChild(e); return e; };
+  const cab = el("div", det, "cab"), tit = el("div", cab);
+  el("b", tit, null, fmtFecha(p.desde) + " – " + fmtFecha(p.hasta));
+  el("span", tit, null, T.jugada + " " + new Date(p.jugada).toLocaleString(EN ? "en-GB" : "es-ES", { dateStyle: "long", timeStyle: "short" }) + " · " + p.modelo);
+  const volver = el("button", cab, "sec", T.volver); volver.type = "button";
+  volver.onclick = () => { det.classList.remove("on"); caja.hidden = false; $("hist_pista").hidden = false; };
+  const cuerpo = el("div", det, "cuerpo");
+  const img = el("img", cuerpo); img.src = urlFoto(p); img.alt = T.foto_alt;
+  const datos = el("div", cuerpo);
+  const tabla = el("table", datos), cabT = el("tr", el("thead", tabla)), tb = el("tbody", tabla);
+  ["", T.final_eur, T.rentab, T.ganancia].forEach(x => el("th", cabT, null, x));
+  [[T.n_tu, p.tu, "#E3B341"], [T.n_ia, p.ia, "#8AB4F8"], [T.bh, p.bh, "#97A6B6"]].sort((a, b) => b[1] - a[1]).forEach(([n, v, col], k) => {
+    const tr = el("tr", tb); const c0 = el("td", tr, null, (k + 1) + ". " + n); c0.style.color = col; c0.style.fontWeight = "700";
+    el("td", tr, null, fmtEur(v));
+    const c2 = el("td", tr, null, fmtPct((v / CAP - 1) * 100)); c2.style.color = v >= CAP ? "var(--up)" : "var(--down)";
+    const c3 = el("td", tr, null, fmtEur(v - CAP, true)); c3.style.color = v >= CAP ? "var(--up)" : "var(--down)";
+  });
+  const dIA = p.tu - p.ia, dBH = p.tu - p.bh;
+  el("p", datos, "msg", (dIA >= 0 ? T.ganaste_ia : T.perdiste_ia).replace("{x}", fmtEur(Math.abs(dIA))) + " "
+     + (dBH >= 0 ? T.ganaste_bh : T.perdiste_bh).replace("{x}", fmtEur(Math.abs(dBH))));
+  el("p", datos, "extra", T.operaciones + " " + p.ops + " · " + T.comisiones + " " + fmtEur(p.com));
+  if (p.det && p.det.length) {
+    el("h5", datos, null, T.por_empresa);
+    const t2 = el("table", datos), c2 = el("tr", el("thead", t2)), b2 = el("tbody", t2);
+    ["", T.metido, T.recuperado, T.resultado].forEach(x => el("th", c2, null, x));
+    p.det.forEach(([n, m, r]) => { const tr = el("tr", b2); el("td", tr, null, n); el("td", tr, null, fmtEur(m)); el("td", tr, null, fmtEur(r));
+      const c = el("td", tr, null, fmtEur(r - m, true)); c.style.color = r >= m ? "var(--up)" : "var(--down)"; });
+  } else if (p.emps.length) el("p", datos, "extra", p.emps.join(", "));
+  caja.hidden = true; $("hist_pista").hidden = true; det.classList.add("on"); volver.focus({ preventScroll: true });
+  det.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
 pintarHist();
 function bucle(ahora) {
   const objetivo = Math.min(N - 1, Math.floor((ahora - t0) / msDia));

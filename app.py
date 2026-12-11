@@ -942,9 +942,18 @@ with t_aprende:
         "hist_aqui": L("se guardan solo en este navegador", "saved only in this browser"),
         "hist_vacio": L("Cuando termines una partida, aquí verás sus datos y una foto de la gráfica.",
                         "When you finish a game, its data and a picture of the chart will appear here."),
-        "borrar_hist": L("Borrar historial", "Clear history"), "csv_hist": L("Descargar datos (CSV)", "Download data (CSV)"),
+        "borrar_hist": L("Borrar historial", "Clear history"),
         "borrar_seguro": L("¿Borrar todas las partidas guardadas en este navegador?", "Delete all games saved in this browser?"),
-        "descargar_foto": L("Descargar foto", "Download picture"), "foto_alt": L("Gráfica de la partida", "Chart of the game"),
+        "foto_alt": L("Gráfica de la partida", "Chart of the game"),
+        "hist_pista": L("Toca una partida para verla en grande con todos sus datos.", "Tap a game to see it bigger with all its data."),
+        "ver_partida": L("Ver esta partida en grande", "See this game bigger"), "volver": L("← Volver", "← Back"),
+        "final_eur": L("Final", "Final"), "rentab": L("Rentab.", "Return"), "ganancia": L("Ganancia", "Gain"),
+        "ganaste_ia": L("Le sacaste {x} a la IA.", "You beat the AI by {x}."),
+        "perdiste_ia": L("La IA te sacó {x}.", "The AI beat you by {x}."),
+        "ganaste_bh": L("Y {x} más que comprar y no tocar.", "And {x} more than buy and hold."),
+        "perdiste_bh": L("Comprar y no tocar habría ganado {x} más.", "Buy and hold would have made {x} more."),
+        "por_empresa": L("Por empresa", "By company"), "metido": L("Metido", "Put in"),
+        "recuperado": L("Recuperado", "Got back"), "resultado": L("Resultado", "Result"),
         "jugada": L("Jugada el", "Played on"), "operaciones": L("Operaciones", "Trades"), "comisiones": L("Comisiones", "Fees"),
         "msg_gana_bh": L("¡Has ganado incluso a comprar y no tocar! Juega otra vez o cambia de periodo: ¿era habilidad o suerte?",
                          "You even beat buy and hold! Play again or change the period: was it skill or luck?"),
@@ -967,7 +976,7 @@ with t_aprende:
                   "close, 0.1% fee, everything sold on the last day). The days just go by fast: every figure is the "
                   "one for the date shown above."),
     }
-    components.html(carrera.html(datos_juego(per_c, col_c, mercado_c), textos_c, EN), height=1800)
+    components.html(carrera.html(datos_juego(per_c, col_c, mercado_c), textos_c, EN), height=1950)
 
 
 # ================================================================== 7. RESEÑAS
