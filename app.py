@@ -9,11 +9,13 @@ Para abrirla: doble clic en "Abrir app.bat" (Windows) o, en una terminal:
 
 import json
 from html import escape
+from io import StringIO
 from urllib.parse import urlparse
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import requests
 import streamlit as st
 import streamlit.components.v1 as components
 from plotly.subplots import make_subplots
@@ -307,6 +309,14 @@ table.tabla {{ width: 100%; border-collapse: collapse; font-size: .98rem; margin
 [data-testid="stExpander"] summary p {{ font-size: 1.06rem; font-weight: 700; }}
 [data-testid="stExpander"] li, [data-testid="stExpander"] p {{ line-height: 1.6; max-width: 70ch; }}
 
+/* Reseñas */
+.resena-media {{ display: flex; align-items: baseline; gap: .7rem; margin: .4rem 0 1.4rem; }}
+.resena-media b {{ font-size: 2.4rem; font-weight: 750; color: var(--text); }}
+.resena-media span {{ color: var(--muted); }}
+.resena {{ background: {SURF}; border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; margin-bottom: .7rem; }}
+.resena .estrellas {{ color: {GOLD}; letter-spacing: .1em; }}
+.resena .fecha {{ color: var(--muted); font-size: .85rem; margin-left: .6rem; }}
+.resena p {{ margin: .45rem 0 0; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }}
 .pie-pagina {{ border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.2rem; color: var(--muted); font-size: .9rem; line-height: 1.6; }}
 
 @media (max-width: 760px) {{
@@ -407,10 +417,10 @@ if elegido and elegido != st.session_state.idioma:
     st.rerun()
 
 # ------------------------------------------------------------------ PESTAÑAS
-t_inicio, t_sim, t_ia, t_fallos, t_epocas, t_aprende = st.tabs([
+t_inicio, t_sim, t_ia, t_fallos, t_epocas, t_aprende, t_resenas = st.tabs([
     L("Inicio", "Home"), L("Simulador", "Simulator"), L("La IA por dentro", "Inside the AI"),
     L("Los 5 fallos", "The 5 misses"), L("Épocas y 2.ª oportunidad", "Regimes & 2nd chance"),
-    L("Aprende", "Learn")])
+    L("Aprende", "Learn"), L("Reseñas", "Reviews")])
 
 # ================================================================== 1. INICIO
 with t_inicio:
@@ -950,6 +960,106 @@ with t_aprende:
                   "one for the date shown above."),
     }
     components.html(carrera.html(datos_juego(per_c, col_c, mercado_c), textos_c, EN), height=1500)
+
+
+# ================================================================== 7. RESEÑAS
+# Se envían a un Formulario de Google y se leen del CSV público de su Hoja (sin claves).
+FORM_URL = ("https://docs.google.com/forms/d/e/1FAIpQLSfLhtdpfb3BiqNbuvO0h6o25UVWzJtJzgZtsx6rObNmyQ5EFw/"
+            "formResponse")
+HOJA_CSV = ("https://docs.google.com/spreadsheets/d/1rDS2TFyei6yZmGDQsJxfydxi8qgoK5rkIm_ImVQaoxk/"
+            "export?format=csv&gid=1793831405")
+MAX_COMENTARIO = 500
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def leer_resenas() -> pd.DataFrame:
+    r = requests.get(HOJA_CSV, timeout=10)
+    r.raise_for_status()
+    r.encoding = "utf-8"
+    df = pd.read_csv(StringIO(r.text))
+    df = df.iloc[:, :4]
+    df.columns = ["fecha", "estrellas", "comentario", "idioma"]
+    df["estrellas"] = pd.to_numeric(df["estrellas"], errors="coerce")
+    df = df[df["estrellas"].between(1, 5)].copy()
+    df["estrellas"] = df["estrellas"].astype(int)
+    df["comentario"] = df["comentario"].fillna("").astype(str)
+    df["fecha"] = pd.to_datetime(df["fecha"], dayfirst=True, errors="coerce")
+    return df.sort_values("fecha", ascending=False, na_position="last")
+
+
+def limpiar_comentario(texto: str) -> str:
+    """Quita etiquetas HTML y recorta a 500 caracteres."""
+    import re
+    texto = re.sub(r"<[^>]*>", "", texto or "")
+    return texto.strip()[:MAX_COMENTARIO]
+
+
+def texto_plano(texto: str) -> str:
+    """Escapa HTML y Markdown para que el comentario se vea tal cual, como texto."""
+    especiales = set("\\`*_[]()#+-!|~<>{}$:&\"'\n")
+    return "".join(f"&#{ord(c)};" if c in especiales else c for c in texto.replace("\r", ""))
+
+
+def enviar_resena(estrellas: int, comentario: str) -> bool:
+    try:
+        r = requests.post(FORM_URL, timeout=10, data={
+            "entry.1384596746": str(estrellas),
+            "entry.478667831": comentario,
+            "entry.1415500384": "en" if EN else "es",
+        })
+        return r.status_code == 200
+    except requests.RequestException:
+        return False
+
+
+with t_resenas:
+    html(f'<h2 class="sec">{L("Reseñas", "Reviews")}</h2>')
+
+    if st.session_state.get("resena_enviada"):
+        st.success(L("¡Gracias por tu reseña!", "Thanks for your review!"))
+    else:
+        with st.form("form_resena", clear_on_submit=True, border=False):
+            st.markdown(L("**¿Qué te parece la app?**", "**What do you think of the app?**"))
+            valor = st.feedback("stars", key="estrellas_resena")
+            comentario = st.text_area(L("¿Por qué? (opcional)", "Why? (optional)"), max_chars=MAX_COMENTARIO,
+                                      placeholder=L("Cuéntanos qué te ha gustado o qué mejorarías",
+                                                    "Tell us what you liked or what you would improve"))
+            enviar = st.form_submit_button(L("Enviar", "Send"))
+        if enviar:
+            if valor is None:
+                st.warning(L("Elige de 1 a 5 estrellas.", "Pick 1 to 5 stars."))
+            elif enviar_resena(valor + 1, limpiar_comentario(comentario)):
+                st.session_state.resena_enviada = True
+                leer_resenas.clear()
+                st.rerun()
+            else:
+                st.warning(L("No se ha podido enviar la reseña. Inténtalo de nuevo más tarde.",
+                             "The review could not be sent. Please try again later."))
+
+    try:
+        resenas = leer_resenas()
+    except Exception:
+        resenas = None
+        st.warning(L("Ahora mismo no se pueden cargar las reseñas.", "Reviews cannot be loaded right now."))
+
+    if resenas is not None:
+        if resenas.empty:
+            st.info(L("Todavía no hay reseñas. ¡Sé el primero!", "No reviews yet. Be the first!"))
+        else:
+            n = len(resenas)
+            media = resenas["estrellas"].mean()
+            media_txt = f"{media:.1f}".replace(".", ",") if not EN else f"{media:.1f}"
+            html(f'<div class="resena-media"><b>{media_txt} ★</b><span>'
+                 + (f"{n} review" + ("s" if n != 1 else "") if EN else f"{n} reseña" + ("s" if n != 1 else ""))
+                 + '</span></div>')
+            tarjetas = []
+            for _, fila in resenas.iterrows():
+                fecha = fila["fecha"].strftime("%d/%m/%Y") if pd.notna(fila["fecha"]) else ""
+                estrellas = "★" * fila["estrellas"] + "☆" * (5 - fila["estrellas"])
+                texto = f'<p>{texto_plano(fila["comentario"])}</p>' if fila["comentario"].strip() else ""
+                tarjetas.append(f'<div class="resena"><span class="estrellas">{estrellas}</span>'
+                                f'<span class="fecha">{fecha}</span>{texto}</div>')
+            html("".join(tarjetas))
 
 html(L('<div class="pie-pagina">Datos: Yahoo Finance mediante ', '<div class="pie-pagina">Data: Yahoo Finance via ')
      + '<a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener">yfinance</a>. '
