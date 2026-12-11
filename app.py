@@ -15,8 +15,10 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1 as components
 from plotly.subplots import make_subplots
 
+import carrera
 from comun import DATOS, EMPRESAS, RESULTADOS, cargar_precios
 from fase4_simulador import CAPITAL, simular
 
@@ -242,6 +244,7 @@ a:focus-visible, button[data-variant][data-focus-visible], [data-testid="stExpan
 .veredicto strong {{ color: var(--gold); font-weight: 800; }}
 h2.sec {{ font-stretch: 112%; font-weight: 750; font-size: clamp(1.45rem, 3.4vw, 2rem); letter-spacing: -0.02em;
   margin: 2.6rem 0 .5rem; }}
+h3.sub {{ font-stretch: 112%; font-weight: 750; font-size: 1.25rem; letter-spacing: -0.02em; margin: .4rem 0 .3rem; }}
 p.lead {{ color: var(--muted); max-width: 68ch; font-size: 1.04rem; line-height: 1.55; margin: 0 0 1.2rem; }}
 
 /* Duelos Bot vs Moneda */
@@ -756,6 +759,8 @@ with t_aprende:
              '«bots que te hacen rico».</p>',
              '<p class="lead">Just enough to understand this project and not fall for the promises of '
              '“bots that make you rich”.</p>'))
+
+
     with st.expander(L("¿Qué es un baseline?", "What is a baseline?"), expanded=True):
         st.markdown(L(
             "Una **regla muy simple** con la que comparar. Si una IA no gana a algo tan simple como "
@@ -831,6 +836,119 @@ with t_aprende:
             "- **Accuracy:** out of all the days, how many did they get right?\n"
             "- **Precision:** when they said “up”, how often did it really go up?\n"
             "- **Recall:** out of the days it went up, how many did they call?"))
+
+
+    @st.cache_data(show_spinner=False)
+    def datos_juego(periodo: str, columna: str, mercado: bool) -> dict:
+        """Prepara (una sola vez) los datos del juego: tus 5 empresas, el IBEX 35 y el S&P 500 si los descargaste,
+        y, si mercado=True, la IA que puede invertir en cualquier empresa."""
+        return carrera.datos(D["pred"][periodo], columna, mercado)
+
+    # ---- Juego: dos oficinas, tú contra la IA que invierte sola (precios reales, día a día)
+    html(f'<h3 class="sub">{L("Juega: tu oficina contra la de la IA", "Play: your office against the AI’s")}</h3>'
+         + L('<p class="lead">Cada uno tiene 1.000 € y su oficina. El robot es una IA que invierte sola. '
+             'El personaje con sudadera eres <b>tú</b>: <b>tócalo</b> para poner tu dinero en cualquiera de las '
+             '5 empresas o venderlo. Toca al robot para ver dónde ha invertido. Los días pasan solos con los '
+             'precios reales y al final verás el resultado de cada inversión.</p>',
+             '<p class="lead">Each of you has €1,000 and an office. The robot is an AI that invests on its own. '
+             'The character in the hoodie is <b>you</b>: <b>tap it</b> to put your money in any of the 5 '
+             'companies or to sell. Tap the robot to see where it has invested. The days go by on their own with '
+             'real prices, and at the end you will see the result of each investment.</p>'))
+    c1, c2 = st.columns([1, 1])
+    with c1:
+        per_c = elegir_periodo("carrera_periodo")
+    with c2:
+        mod_c = st.segmented_control(L("IA rival", "Rival AI"), ["Random forest", L("Regresión logística", "Logistic regression")],
+                                     default="Random forest", key=f"carrera_modelo_{EN}") or "Random forest"
+    col_c = "pred_random_forest" if mod_c == "Random forest" else "pred_logistica"
+    donde_c = st.segmented_control(L("Dónde invierte la IA", "Where the AI invests"),
+                                   [L("En cualquier empresa", "In any company"), L("Solo en mis 5 empresas", "Only in my 5 companies")],
+                                   default=L("En cualquier empresa", "In any company"), key=f"carrera_donde_{EN}") \
+        or L("En cualquier empresa", "In any company")
+    mercado_c = donde_c == L("En cualquier empresa", "In any company")
+    textos_c = {
+        "meses": MESES, "modelo": mod_c,
+        "alt_escena": L("Dos oficinas separadas por una pared: a la izquierda, un robot que invierte solo; "
+                        "a la derecha, tu personaje con sudadera, móvil y café.",
+                        "Two offices separated by a wall: on the left, a robot that invests on its own; "
+                        "on the right, your character in a hoodie with a phone and a coffee."),
+        "sala_ia": L("OFICINA DE LA IA", "THE AI’S OFFICE"), "sala_tu": L("TU OFICINA", "YOUR OFFICE"),
+        "toca": L("Toca", "Tap"),
+        "n_ia": L("La IA", "The AI"), "s_ia": mod_c + (L(" · elige entre todas las empresas", " · picks from every company") if mercado_c
+                         else L(" · 200 € en cada una de tus 5", " · €200 in each of your 5")),
+        "empresas": L("empresas", "companies"),
+        "p_iam_sub": L(mod_c + ": cada tarde puntúa las {n} empresas y se queda con las 5 con más probabilidad de subir (si pasan del 50 %).",
+                       mod_c + ": every afternoon it scores all {n} companies and keeps the 5 most likely to rise (if above 50%)."),
+        "ia_espera": L("Aún no ha empezado.", "Not started yet."),
+        "ia_efectivo": L("Hoy no ve ninguna empresa con más de un 50 % de subir: está en efectivo.",
+                         "Today it sees no company above 50% to rise: it is in cash."),
+        "n_tu": L("Tú", "You"), "s_tu": L("reparte tus 1.000 € como quieras", "split your €1,000 as you like"),
+        "bh": L("Comprar y no tocar (las 5)", "Buy and hold (all 5)"),
+        "ops": L("Operaciones", "Trades"), "com": L("Comisiones", "Fees"),
+        "fuera": L("En efectivo", "In cash"), "ia_en": L("Invertida en", "Invested in"), "de": L("de", "of"),
+        "tu_en": L("Invertido en", "Invested in"), "tu_efectivo": L("en efectivo", "in cash"),
+        "compro": L("¡Compro", "Buy"), "vendo": L("¡Vendo!", "Sell!"), "ordenes": L("órdenes", "orders"),
+        "p_tu": L("¿Dónde pongo mi dinero?", "Where do I put my money?"),
+        "efectivo": L("Efectivo", "Cash"), "invertido": L("Invertido", "Invested"), "importe": L("Cantidad:", "Amount:"),
+        "todo": L("Todo", "All"), "buscar": L("Buscar empresa", "Search company"), "sin_result": L("Ninguna empresa coincide.", "No company matches."), "tienes": L("Tienes", "You have"), "al_cierre": L("al cierre", "at close"),
+        "metido": L("Metido", "Put in"), "sacado": L("Sacado", "Taken out"), "ahora": L("Ahora", "Now"),
+        "t_inv": L("Cómo van tus inversiones", "How your investments are doing"),
+        "vacio_inv": L("Toca a tu personaje y reparte tus 1.000 € entre las empresas que quieras.",
+                       "Tap your character and split your €1,000 among the companies you like."),
+        "p_ia": L("Lo que hace la IA", "What the AI is doing"),
+        "p_ia_sub": L(f"{mod_c}: decide sola cada tarde, con 200 € en cada empresa.",
+                      f"{mod_c}: it decides on its own every afternoon, with €200 in each company."),
+        "comprar": L("Comprar", "Buy"), "cambiar": L("Cambiar aquí", "Switch here"), "vender": L("Vender", "Sell"),
+        "aqui": L("Aquí", "Here"), "orden": L("Compras al cierre", "Buying at close"),
+        "saliendo": L("Vendes al cierre", "Selling at close"),
+        "ultimo": L("Último día", "Last day"), "cerrar": L("Cerrar", "Close"),
+        "dentro_c": L("Dentro", "In"), "fuera_c": L("Fuera", "Out"),
+        "pie_tu": L("Elige la cantidad y compra o vende en las empresas que quieras. El tiempo se para mientras eliges; "
+                    "las órdenes se ejecutan al cierre del día y cada compra o venta cuesta un 0,1 %.",
+                    "Pick the amount and buy or sell in any companies you like. Time stops while you choose; "
+                    "orders run at the day's close and every buy or sell costs 0.1%."),
+        "pie_ia": L("No le puedes dar órdenes: decide con sus predicciones, igual que en el resto de la app.",
+                    "You cannot give it orders: it decides with its predictions, as in the rest of the app."),
+        "ayuda_inicio": L("<b>Toca a tu personaje</b> y elige dónde invertir: la partida empieza cuando cierres el panel.",
+                          "<b>Tap your character</b> and choose where to invest: the game starts when you close the panel."),
+        "ayuda_fuera": L("Tu dinero está en efectivo. <b>Toca a tu personaje</b> para invertir.",
+                         "Your money is in cash. <b>Tap your character</b> to invest."),
+        "ayuda_dentro": L("Tu dinero sube y baja con la empresa. <b>Tócate</b> para vender o cambiar.",
+                          "Your money moves with the company. <b>Tap yourself</b> to sell or switch."),
+        "ayuda_orden": L("Orden enviada: se ejecuta al cierre de hoy.", "Order sent: it runs at today's close."),
+        "ayuda_panel": L("Pausa mientras eliges. Cierra el panel para seguir.", "Paused while you choose. Close the panel to continue."),
+        "lento": L("Lento", "Slow"), "normal": "Normal", "rapido": L("Rápido", "Fast"),
+        "empezar": L("▶ Empezar", "▶ Start"), "seguir": L("▶ Seguir", "▶ Resume"), "pausa": L("❚❚ Pausa", "❚❚ Pause"),
+        "otra": L("↺ Jugar otra vez", "↺ Play again"), "dia": L("Día", "Day"), "pausado": L("en pausa", "paused"),
+        "antes": L("Aún no ha empezado", "Not started yet"), "final": L("Fin: se vende todo", "End: everything is sold"),
+        "t_lista": L("Resultado por empresa", "Result per company"), "ganadoras": L("con ganancia", "making money"),
+        "abierta": L("Abierta", "Open"), "empresa": L("Empresa", "Company"), "compra": L("Compra", "Buy"),
+        "venta": L("Venta", "Sell"), "dias": L("Días", "Days"), "resultado": L("Resultado", "Result"),
+        "vacio": L("Aún no has invertido. Aquí verás cuánto has metido en cada empresa y cuánto ganas o pierdes.",
+                   "You have not invested yet. Here you will see how much you put in each company and how much you win or lose."),
+        "t_resumen": L("Resultado final", "Final result"),
+        "msg_gana_bh": L("¡Has ganado incluso a comprar y no tocar! Juega otra vez o cambia de periodo: ¿era habilidad o suerte?",
+                         "You even beat buy and hold! Play again or change the period: was it skill or luck?"),
+        "msg_gana_ia": L("Has ganado a la IA, pero comprar y no tocar ha ganado a los dos. Operar mucho cuesta comisiones y es fácil salirse justo antes de una subida.",
+                         "You beat the AI, but buy and hold beat you both. Trading a lot costs fees, and it is easy to get out right before a rise."),
+        "msg_pierde": L("La IA te ha ganado, y comprar y no tocar suele ganar a los dos. Adivinar el día a día es muy difícil, para ti y para una IA.",
+                        "The AI beat you, and buy and hold usually beats both. Guessing day to day is very hard, for you and for an AI."),
+        "nota": L(f"Precios reales {per_c}. " + ("La IA usa un solo modelo entrenado con tus 5 empresas antes del periodo "
+                  "(mismas 6 variables) y puede comprar cualquier empresa disponible; " if mercado_c else
+                  "La IA son los resultados de la Fase 4 con 200 € en cada una de tus 5 empresas; ") +
+                  "«comprar y no tocar» son 200 € en cada una de tus 5 empresas. Las acciones de EE. UU. se pasan a euros con el cambio "
+                  "de cada día. Tu dinero se calcula con la misma regla "
+                  "(orden al cierre, comisión del 0,1 %, el último día se vende todo). Los días solo pasan deprisa: "
+                  "cada cifra es la de la fecha que ves arriba.",
+                  f"Real {per_c} prices. " + ("The AI uses one model trained on your 5 companies before the period "
+                  "(same 6 variables) and can buy any available company; " if mercado_c else
+                  "The AI is the Phase 4 result with €200 in each of your 5 companies; ") +
+                  "“buy and hold” is €200 in each of your 5 companies. US shares are converted to euros with each day's "
+                  "exchange rate. Your money uses the same rule (order at the "
+                  "close, 0.1% fee, everything sold on the last day). The days just go by fast: every figure is the "
+                  "one for the date shown above."),
+    }
+    components.html(carrera.html(datos_juego(per_c, col_c, mercado_c), textos_c, EN), height=1500)
 
 html(L('<div class="pie-pagina">Datos: Yahoo Finance mediante ', '<div class="pie-pagina">Data: Yahoo Finance via ')
      + '<a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener">yfinance</a>. '

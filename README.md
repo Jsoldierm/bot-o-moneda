@@ -91,6 +91,14 @@ Many young people in Spain start investing after watching videos about "AI bots 
 ### Tested with a real user
 I showed the app to my brother, who knows nothing about the stock market. The most surprising part was that a simple AI does not beat "buy and hold". The first question was: *could an AI that read all the news predict the market?* That is exactly our next step: four of the five worst misses were news days. This was one informal test, not a formal user study.
 
+### Game: your office against the AI's
+
+- It is in the **Aprende** (Learn) tab, below the questions.
+- You can split €1,000 among **~528 companies of the IBEX 35 and the S&P 500**. US stocks are converted to euros with the daily EUR/USD rate.
+- The AI can pick **any company** (a single model trained on the 5 project companies, with the same 6 features and only data from before the period) or **only your 5 companies** (exactly the Phase 4 results).
+- Only companies with a price from the first day of the period are included.
+- To update the prices: `python fase7_mercados.py`
+
 ### What we'd do next
 - Test the models in a real crisis (2008, 2020), because 2023–2025 had no big crash.
 - Add information the AI cannot see today: earnings calendars and news, and check whether it *really* helps out of sample.
@@ -208,6 +216,14 @@ Muchos jóvenes en España empiezan a invertir después de ver vídeos de "bots 
 
 ### Probado con un usuario real
 Le enseñé la app a mi hermano, que no sabe nada de bolsa. Lo que más le sorprendió fue que una IA sencilla no gane a "comprar y no tocar". Su primera pregunta fue: *¿podría predecir el mercado una IA que leyera todas las noticias?* Es justo nuestro siguiente paso: cuatro de los cinco peores fallos fueron días de noticias. Fue una prueba informal con una sola persona, no un estudio con usuarios.
+
+### Juego: tu oficina contra la de la IA
+
+- Está en la pestaña **Aprende**, debajo de las preguntas.
+- Puedes repartir 1.000 € entre **unas 528 empresas del IBEX 35 y del S&P 500**. Las de EE. UU. se pasan a euros con el cambio EUR/USD de cada día.
+- La IA puede elegir **cualquier empresa** (un solo modelo entrenado con las 5 empresas del proyecto, con las mismas 6 variables y solo con datos anteriores al periodo) o **solo tus 5 empresas** (los resultados exactos de la Fase 4).
+- Solo entran las empresas que tienen precio desde el primer día del periodo.
+- Para actualizar los precios: `python fase7_mercados.py`
 
 ### Próximos pasos
 - Probar los modelos en una crisis de verdad (2008, 2020), porque en 2023–2025 no hubo ningún crash grande.
